@@ -399,6 +399,14 @@
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الموقع / سطر المعلومات</label>
             <input type="text" id="field-footerLocation" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص زر التواصل مع المطور</label>
+            <input type="text" id="field-contactBtnText" placeholder="مثال: تواصل مع المطور" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط التواصل (واتساب، تليجرام، إيميل، أو GitHub)</label>
+            <input type="text" id="field-contactUrl" dir="ltr" placeholder="https://wa.me/... أو mailto:..." class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm font-mono" />
+          </div>
         </div>
 
         <div class="flex justify-end pt-2">
@@ -572,9 +580,11 @@
         secondaryBtnText: 'طريقة التثبيت',
         heroImage: '',
         studioQuote: '«جودة التطبيق لا تقتصر على مظهره الجميل فحسب، بل في خفّته وسهولة وصوله للمستخدم بأمان.»',
-        footerHeading: 'جاهز لنشر تطبيقاتك بشكل احترافي ومباشر؟',
-        footerDescription: 'صفحة واحدة خفيفة وجاهزة للرفع على GitHub Pages مع دعم كامل لتحديث روابط الإصدارات بسهولة.',
-        footerLocation: 'الأردن • تطوير تطبيقات أندرويد'
+        footerHeading: 'هل لديك اقتراح أو ملاحظة؟',
+        footerDescription: 'نرحب بآرائك ومقترحاتك لتحسين تطبيقات Hamza Dev Studio وتقديم تجربة استخدام أفضل دائماً.',
+        footerLocation: 'الأردن • تطوير تطبيقات أندرويد',
+        contactBtnText: 'تواصل مع المطور',
+        contactUrl: 'https://github.com/halbgom'
       },
       metrics: [
         { value: 'API 26+', label: 'أندرويد 8.0 فأحدث', icon: 'smartphone' },
@@ -868,6 +878,8 @@
       document.getElementById('field-footerHeading').value = s.footerHeading || '';
       document.getElementById('field-footerDescription').value = s.footerDescription || '';
       document.getElementById('field-footerLocation').value = s.footerLocation || '';
+      document.getElementById('field-contactBtnText').value = s.contactBtnText || '';
+      document.getElementById('field-contactUrl').value = s.contactUrl || '';
     }
 
     function renderSectionsEditor() {
@@ -1437,7 +1449,9 @@
           studioQuote: document.getElementById('field-studioQuote').value.trim(),
           footerHeading: document.getElementById('field-footerHeading').value.trim(),
           footerDescription: document.getElementById('field-footerDescription').value.trim(),
-          footerLocation: document.getElementById('field-footerLocation').value.trim()
+          footerLocation: document.getElementById('field-footerLocation').value.trim(),
+          contactBtnText: document.getElementById('field-contactBtnText').value.trim(),
+          contactUrl: document.getElementById('field-contactUrl').value.trim()
         };
         saveDraftLocally();
         showToast('تم حفظ جميع نصوص الصفحة في المسودة');
