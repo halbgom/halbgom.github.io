@@ -137,7 +137,7 @@
       "packageId": "com.hamzadev.sakina",
       "buildType": "نسخة Release موقّعة",
       "icon": "./images/sakina-icon-1796688827324.jpg",
-      "banner": "",
+      "banner": "./images/sakina-banner-1796690271527.jpg",
       "downloadUrl": "https://github.com/halbgom/halbgom.github.io/releases/download/Sakina/Sakina.v1.2.1.apk",
       "isPlaceholderUrl": false,
       "description": "مواقيت الصلاة والأذان، القرآن الكريم قراءةً واستماعاً، القبلة، الأذكار، و7 ودجت للشاشة الرئيسية بوضع الضيف.",
