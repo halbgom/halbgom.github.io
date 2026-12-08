@@ -6,11 +6,124 @@
     "heroTitle2": "STUDIO",
     "heroTagline": "تطوير تطبيقات أندرويد حديثة • واجهات رائعة وتجربة استخدام نظيفة",
     "heroSubtitle": "حمّل أحدث نسخ من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.",
+    "primaryBtnText": "تصفح التطبيقات",
+    "secondaryBtnText": "طريقة التثبيت",
+    "heroImage": "",
     "studioQuote": "«جودة التطبيق لا تقتصر على مظهره الجميل فحسب، بل في خفّته وسهولة وصوله للمستخدم بأمان.»",
+    "footerHeading": "جاهز لنشر تطبيقاتك بشكل احترافي ومباشر؟",
+    "footerDescription": "صفحة واحدة خفيفة وجاهزة للرفع على GitHub Pages مع دعم كامل لتحديث روابط الإصدارات بسهولة.",
     "footerLocation": "الأردن •"
+  },
+  "metrics": [
+    {
+      "value": "API 26+",
+      "label": "أندرويد 8.0 فأحدث",
+      "icon": "smartphone"
+    },
+    {
+      "value": "Release",
+      "label": "نسخ رسمية موقّعة",
+      "icon": "shield-check"
+    },
+    {
+      "value": "مباشر",
+      "label": "عبر GitHub Releases",
+      "icon": "zap"
+    },
+    {
+      "value": "100%",
+      "label": "بدون إعلانات مزعجة",
+      "icon": "award"
+    }
+  ],
+  "installSteps": [
+    {
+      "id": 1,
+      "title": "تحميل ملف APK المباشر",
+      "detail": "اضغط زر التحميل في بطاقة التطبيق",
+      "pct": 100
+    },
+    {
+      "id": 2,
+      "title": "فتح الملف من التنزيلات",
+      "detail": "من الإشعارات أو مجلد Downloads",
+      "pct": 85
+    },
+    {
+      "id": 3,
+      "title": "السماح من هذا المصدر",
+      "detail": "تفعيل خيار Install unknown apps مرة واحدة",
+      "pct": 70
+    },
+    {
+      "id": 4,
+      "title": "الضغط على تثبيت ثم فتح",
+      "detail": "التحديثات القادمة تثبّت فوق التطبيق مباشرة",
+      "pct": 95
+    }
+  ],
+  "techStack": [
+    {
+      "name": "Kotlin",
+      "icon": "code-2",
+      "color": "text-indigo-500"
+    },
+    {
+      "name": "Compose",
+      "icon": "layers",
+      "color": "text-sky-500"
+    },
+    {
+      "name": "Liquid UI",
+      "icon": "sparkles",
+      "color": "text-cyan-500"
+    },
+    {
+      "name": "Room DB",
+      "icon": "database",
+      "color": "text-blue-500"
+    },
+    {
+      "name": "ExoPlayer",
+      "icon": "play-circle",
+      "color": "text-indigo-400"
+    },
+    {
+      "name": "Firebase",
+      "icon": "flame",
+      "color": "text-amber-500"
+    },
+    {
+      "name": "R8 Shrink",
+      "icon": "shield",
+      "color": "text-emerald-500"
+    },
+    {
+      "name": "GitHub",
+      "icon": "git-branch",
+      "color": "text-slate-700 dark:text-slate-200"
+    },
+    {
+      "name": "Android",
+      "icon": "smartphone",
+      "color": "text-teal-500"
+    }
+  ],
+  "securityPillars": {
+    "top": "توقيع Release رسمي",
+    "right": "تحديثات مباشرة",
+    "left": "فحص SHA-256",
+    "bottom": "تجربة خالية من الإعلانات",
+    "note": "كل ملف APK يُفحص ويُوقّع قبل رفعه على GitHub."
   },
   "apps": [
     {
+      "screenshots": [
+        "./images/sakina-shot-1796688885513.jpg",
+        "./images/sakina-shot-1796688888112.jpg",
+        "./images/sakina-shot-1796688890824.jpg",
+        "./images/sakina-shot-1796688893117.jpg"
+      ],
       "id": "sakina",
       "number": "01",
       "name": "سكينة (Sakina)",
@@ -21,7 +134,7 @@
       "minAndroid": "Android 8.0+",
       "packageId": "com.hamzadev.sakina",
       "buildType": "نسخة Release موقّعة",
-      "icon": "",
+      "icon": "./images/sakina-icon-1796688827324.jpg",
       "banner": "",
       "downloadUrl": "https://github.com/halbgom/halbgom.github.io/releases/download/Sakina/Sakina.v1.2.1.apk",
       "isPlaceholderUrl": false,
@@ -40,6 +153,7 @@
       "sha256": "أضف بصمة SHA-256 لملف sakina-release.apk هنا بعد التوقيع"
     },
     {
+      "screenshots": [],
       "id": "next-app",
       "number": "02",
       "name": "تطبيقات قادمة",
@@ -63,6 +177,7 @@
       "sha256": ""
     },
     {
+      "screenshots": [],
       "id": "install-card",
       "number": "03",
       "name": "دليل التثبيت المباشر",
