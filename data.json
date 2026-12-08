@@ -4,15 +4,17 @@
     "statusBadge": "متاح للتحميل المباشر بدون إعلانات",
     "heroTitle1": "HAMZA DEV",
     "heroTitle2": "STUDIO",
-    "heroTagline": "تطوير تطبيقات أندرويد حديثة • واجهات رائعة وتجربة استخدام نظيفة",
-    "heroSubtitle": "حمّل أحدث نسخ من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.",
     "primaryBtnText": "تصفح التطبيقات",
     "secondaryBtnText": "طريقة التثبيت",
+    "heroTagline": "تطوير تطبيقات أندرويد حديثة • واجهات رائعة وتجربة استخدام نظيفة",
+    "heroSubtitle": "حمّل أحدث نسخ من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.",
     "heroImage": "",
     "studioQuote": "«جودة التطبيق لا تقتصر على مظهره الجميل فحسب، بل في خفّته وسهولة وصوله للمستخدم بأمان.»",
-    "footerHeading": "جاهز لنشر تطبيقاتك بشكل احترافي ومباشر؟",
-    "footerDescription": "صفحة واحدة خفيفة وجاهزة للرفع على GitHub Pages مع دعم كامل لتحديث روابط الإصدارات بسهولة.",
-    "footerLocation": "الأردن •"
+    "footerHeading": "",
+    "footerDescription": "",
+    "footerLocation": "الأردن •",
+    "contactBtnText": "تواصل مع المطور",
+    "contactUrl": "https://github.com/halbgom"
   },
   "metrics": [
     {
