@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم | Hamza Dev Studio CMS</title>
+  <title>لوحة التحكم الشاملة v2 | Hamza Dev Studio CMS</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -20,97 +20,226 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+
+    :root {
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
     body {
       font-family: 'Tajawal', 'Inter', 'Segoe UI', Tahoma, sans-serif;
-      background-color: #eaf0f8;
+      background-color: #d8dce2;
       background-image:
-        radial-gradient(at 12% 8%, rgba(186, 224, 255, 0.72) 0px, transparent 48%),
-        radial-gradient(at 88% 12%, rgba(214, 219, 255, 0.75) 0px, transparent 50%),
-        radial-gradient(at 50% 85%, rgba(186, 230, 253, 0.58) 0px, transparent 55%);
+        radial-gradient(at 14% 8%, rgba(255, 255, 255, 0.92) 0px, transparent 52%),
+        radial-gradient(at 86% 12%, rgba(185, 192, 204, 0.72) 0px, transparent 50%),
+        radial-gradient(at 50% 48%, rgba(244, 246, 249, 0.85) 0px, transparent 58%),
+        radial-gradient(at 80% 88%, rgba(164, 171, 184, 0.52) 0px, transparent 52%),
+        radial-gradient(at 18% 85%, rgba(255, 255, 255, 0.75) 0px, transparent 48%);
       background-attachment: fixed;
-      color: #1e293b;
+      color: #181a1f;
+      transition: background-color 0.45s var(--ease-liquid), color 0.35s var(--ease-liquid);
     }
 
     html.dark body {
-      background-color: #0b1120;
+      background-color: #0e1014;
       background-image:
-        radial-gradient(at 15% 10%, rgba(56, 189, 248, 0.14) 0px, transparent 48%),
-        radial-gradient(at 85% 15%, rgba(99, 102, 241, 0.16) 0px, transparent 50%);
-      color: #e2e8f0;
+        radial-gradient(at 15% 10%, rgba(226, 232, 240, 0.09) 0px, transparent 48%),
+        radial-gradient(at 85% 15%, rgba(148, 155, 168, 0.11) 0px, transparent 52%),
+        radial-gradient(at 50% 85%, rgba(100, 108, 122, 0.10) 0px, transparent 55%);
+      color: #eef0f3;
     }
 
+    /* True Apple-inspired Liquid Glass Panel */
     .nova-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(241, 247, 255, 0.58) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 18px 44px -22px rgba(71, 101, 148, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      position: relative;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 238, 243, 0.44) 48%, rgba(219, 224, 232, 0.54) 100%);
+      backdrop-filter: blur(28px) saturate(165%);
+      -webkit-backdrop-filter: blur(28px) saturate(165%);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      box-shadow:
+        0 24px 56px -26px rgba(24, 28, 36, 0.28),
+        0 2px 10px -2px rgba(24, 28, 36, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(110, 118, 132, 0.20);
+      transition: transform 0.4s var(--ease-liquid), box-shadow 0.4s var(--ease-liquid), border-color 0.35s ease;
     }
 
     html.dark .nova-panel {
-      background: linear-gradient(145deg, rgba(22, 32, 54, 0.80) 0%, rgba(15, 23, 42, 0.66) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      box-shadow: 0 20px 50px -24px rgba(2, 6, 23, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: linear-gradient(140deg, rgba(36, 40, 48, 0.68) 0%, rgba(22, 25, 31, 0.56) 52%, rgba(30, 34, 42, 0.62) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 26px 60px -26px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
     }
 
     .nova-subcard {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.92);
-      box-shadow: 0 8px 22px -14px rgba(71, 101, 148, 0.2);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(232, 236, 242, 0.46) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow:
+        0 12px 28px -18px rgba(24, 28, 36, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: transform 0.38s var(--ease-liquid), box-shadow 0.38s var(--ease-liquid), background 0.3s ease;
+    }
+
+    .nova-subcard:hover {
+      box-shadow:
+        0 18px 36px -18px rgba(24, 28, 36, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98);
     }
 
     html.dark .nova-subcard {
-      background: rgba(30, 41, 59, 0.62);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: linear-gradient(145deg, rgba(44, 48, 58, 0.56) 0%, rgba(28, 31, 38, 0.48) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 14px 32px -18px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    /* Sculpted Liquid Titanium Chrome Title */
+    .chrome-title {
+      font-family: 'Inter', 'Tajawal', sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #d4d8df 28%, #6d7380 58%, #eceff3 82%, #3a3f48 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 8px 18px rgba(24, 28, 36, 0.20));
+      -webkit-text-stroke: 0.6px rgba(70, 76, 88, 0.34);
+    }
+
+    html.dark .chrome-title {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 35%, #9ca3af 68%, #f3f4f6 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
+      -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.24);
+    }
+
+    /* Brushed Liquid Obsidian Primary Button */
+    .btn-nova-primary {
+      background: linear-gradient(135deg, #2d313a 0%, #15181e 58%, #343944 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 12px 26px -10px rgba(15, 18, 24, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      color: #f8fafc;
+      transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid), filter 0.25s ease;
+    }
+
+    .btn-nova-primary:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 32px -10px rgba(15, 18, 24, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    }
+
+    .btn-nova-primary:active {
+      transform: scale(0.97);
+    }
+
+    html.dark .btn-nova-primary {
+      background: linear-gradient(135deg, #f3f4f6 0%, #d1d5db 55%, #ffffff 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 12px 28px -10px rgba(255, 255, 255, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      color: #111318;
+    }
+
+    /* Frosted Silver Glass Secondary Button */
+    .btn-nova-ghost {
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.86);
+      color: #262a33;
+      box-shadow: 0 6px 16px -8px rgba(24, 28, 36, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.3s var(--ease-liquid), background 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-nova-ghost:hover {
+      background: rgba(255, 255, 255, 0.88);
+      transform: translateY(-1.5px);
+    }
+
+    .btn-nova-ghost:active {
+      transform: scale(0.97);
+    }
+
+    html.dark .btn-nova-ghost {
+      background: rgba(45, 50, 60, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    html.dark .btn-nova-ghost:hover {
+      background: rgba(64, 70, 82, 0.78);
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, #3f4552 0%, #7d8596 55%, #b8c0ce 100%);
+    }
+
+    html.dark .progress-bar-fill {
+      background: linear-gradient(90deg, #9ca3af 0%, #e5e7eb 100%);
+    }
+
+    .hero-image-mask {
+      mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 66%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 66%, transparent 100%);
+    }
+
+    @keyframes liquidFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .liquid-float {
+      animation: liquidFloat 5.5s ease-in-out infinite;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    #app-modal.flex > div, #admin-modal.flex > div {
+      animation: modalPop 0.28s var(--ease-liquid) forwards;
+    }
+
+    .faq-content {
+      transition: max-height 0.34s var(--ease-liquid), opacity 0.28s ease;
+      overflow: hidden;
     }
 
     .nova-input {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #0f172a;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(148, 155, 168, 0.36);
+      color: #181a1f;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
     }
 
     .nova-input:focus {
       outline: none;
-      border-color: #6366f1;
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.16);
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #3f4552;
+      box-shadow: 0 0 0 3px rgba(63, 69, 82, 0.14);
     }
 
     html.dark .nova-input {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(20, 23, 29, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       color: #f1f5f9;
     }
 
     html.dark .nova-input:focus {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    .btn-nova-primary {
-      background: linear-gradient(95deg, #6366f1 0%, #3b82f6 52%, #38bdf8 100%);
-      box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.5);
-      color: #ffffff;
-    }
-
-    .btn-nova-primary:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .btn-nova-ghost {
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      color: #334155;
-    }
-
-    html.dark .btn-nova-ghost {
-      background: rgba(30, 41, 59, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      color: #e2e8f0;
+      border-color: #d1d5db;
+      box-shadow: 0 0 0 3px rgba(209, 213, 219, 0.16);
     }
   </style>
 </head>
@@ -121,16 +250,19 @@
     <!-- Top Header -->
     <header class="nova-panel rounded-[26px] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-sky-500 to-cyan-300 flex items-center justify-center text-white font-extrabold text-sm shadow-md">H</span>
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-700 via-neutral-800 to-zinc-950 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-400 dark:text-zinc-900 flex items-center justify-center text-white font-extrabold text-sm shadow-md">H</span>
         <div>
-          <h1 class="font-extrabold text-base text-slate-800 dark:text-white leading-tight">لوحة تحكم Hamza Dev Studio</h1>
-          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">إدارة النصوص وروابط التطبيقات عبر <span dir="ltr" class="text-indigo-500 dark:text-sky-400">data.json</span></p>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-base text-slate-800 dark:text-white leading-tight">لوحة تحكم Hamza Dev Studio</h1>
+            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">v2 الشاملة</span>
+          </div>
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تحكم كامل بكل النصوص والصور ومعرض التطبيقات عبر <span dir="ltr" class="text-zinc-700 dark:text-zinc-200">data.json</span></p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
         <label class="btn-nova-ghost px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90 transition-opacity">
-          <i data-lucide="upload" class="w-3.5 h-3.5 text-indigo-500 dark:text-sky-400"></i>
+          <i data-lucide="upload" class="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200"></i>
           <span>استيراد JSON</span>
           <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
         </label>
@@ -151,11 +283,15 @@
     <nav class="nova-panel rounded-[22px] p-2 flex items-center gap-2 overflow-x-auto" id="admin-tabs">
       <button type="button" data-tab="apps" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-primary inline-flex items-center gap-2 shrink-0 transition-all">
         <i data-lucide="smartphone" class="w-4 h-4"></i>
-        <span>التطبيقات والروابط</span>
+        <span>التطبيقات والمعرض</span>
       </button>
       <button type="button" data-tab="general" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
         <i data-lucide="type" class="w-4 h-4"></i>
-        <span>نصوص الصفحة</span>
+        <span>الهيرو والنصوص</span>
+      </button>
+      <button type="button" data-tab="sections" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
+        <i data-lucide="layout-grid" class="w-4 h-4"></i>
+        <span>الإحصائيات والأقسام</span>
       </button>
       <button type="button" data-tab="faq" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
         <i data-lucide="help-circle" class="w-4 h-4"></i>
@@ -163,17 +299,17 @@
       </button>
       <button type="button" data-tab="publish" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
         <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-        <span>الربط والنشر على GitHub</span>
+        <span>النشر على GitHub</span>
       </button>
     </nav>
 
-    <!-- TAB 1: APPS MANAGER -->
+    <!-- TAB 1: APPS & SCREENSHOTS GALLERY MANAGER -->
     <section id="tab-apps" class="tab-panel space-y-4">
       <div class="nova-panel rounded-[26px] p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">قائمة التطبيقات المعروضة</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">أضف تطبيقات جديدة أو حدّث رابط الـ APK ورقم الإصدار لأي تطبيق</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">التطبيقات، الأيقونات، ولقطات الشاشة</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">ارفع الأيقونة والغلاف ولقطات الشاشة من استوديو جوالك مباشرة إلى مجلد <code dir="ltr">images/</code> في GitHub</p>
           </div>
           <button type="button" id="add-app-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all">
             <i data-lucide="plus" class="w-4 h-4"></i>
@@ -185,12 +321,12 @@
       </div>
     </section>
 
-    <!-- TAB 2: GENERAL TEXTS & SITE SETTINGS -->
+    <!-- TAB 2: HERO, IMAGES & GENERAL TEXTS -->
     <section id="tab-general" class="tab-panel hidden space-y-4">
       <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-5">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">تعديل نصوص الصفحة الرئيسية</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">كل تعديل هنا ينعكس تلقائياً في ملف data.json عند الحفظ أو النشر</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">نصوص الواجهة الرئيسية وصورة الهيرو</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">عدّل كل نصوص الصفحة العليا والفوتر وارفع صورة الهيرو مباشرة من جهازك</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -203,12 +339,20 @@
             <input type="text" id="field-statusBadge" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان البارز — السطر الأول (إنجليزي أو عربي)</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان البارز — السطر الأول</label>
             <input type="text" id="field-heroTitle1" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" dir="ltr" />
           </div>
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان البارز — السطر الثاني</label>
             <input type="text" id="field-heroTitle2" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" dir="ltr" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص الزر الأساسي في الهيرو</label>
+            <input type="text" id="field-primaryBtnText" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص الزر الثانوي في الهيرو</label>
+            <input type="text" id="field-secondaryBtnText" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
         </div>
 
@@ -222,13 +366,37 @@
           <textarea id="field-heroSubtitle" rows="3" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
         </div>
 
+        <!-- Hero Image Uploader -->
+        <div class="nova-subcard rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">صورة الهيرو الجانبية (اختياري)</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">اتركها فارغة لاستخدام الصورة الزجاجية الافتراضية، أو ارفع صورة من جوالك</span>
+            </div>
+            <label class="btn-nova-primary px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
+              <span>رفع صورة من الجوال</span>
+              <input type="file" id="upload-hero-image" accept="image/*" class="hidden" />
+            </label>
+          </div>
+          <input type="text" id="field-heroImage" dir="ltr" placeholder="./images/hero.jpg أو رابط صورة مباشر" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الاقتباس في شريط الإحصائيات</label>
             <input type="text" id="field-studioQuote" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الموقع / وصف التذييل</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">عنوان الفوتر السفلي</label>
+            <input type="text" id="field-footerHeading" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">وصف الفوتر</label>
+            <input type="text" id="field-footerDescription" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الموقع / سطر المعلومات</label>
             <input type="text" id="field-footerLocation" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
         </div>
@@ -242,7 +410,41 @@
       </div>
     </section>
 
-    <!-- TAB 3: FAQ MANAGER -->
+    <!-- TAB 3: METRICS, INSTALL STEPS, TECH STACK, SECURITY PILLARS -->
+    <section id="tab-sections" class="tab-panel hidden space-y-5">
+      <!-- 4 Metrics -->
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">شريط الإحصائيات (4 بطاقات)</h2>
+        <div id="admin-metrics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- 4 Install Steps -->
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">خطوات التثبيت السريع</h2>
+        <div id="admin-install-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Tech Stack & Security Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="nova-panel rounded-[26px] p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-extrabold text-slate-800 dark:text-white">التقنيات (Tech Stack)</h2>
+            <button type="button" id="add-tech-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>إضافة</span>
+            </button>
+          </div>
+          <div id="admin-tech-list" class="space-y-2"></div>
+        </div>
+
+        <div class="nova-panel rounded-[26px] p-5 space-y-3">
+          <h2 class="text-base font-extrabold text-slate-800 dark:text-white">معايير الأمان والجودة (4 نقاط)</h2>
+          <div class="space-y-2.5" id="admin-security-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FAQ MANAGER -->
     <section id="tab-faq" class="tab-panel hidden space-y-4">
       <div class="nova-panel rounded-[26px] p-5 sm:p-6">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
@@ -260,44 +462,43 @@
       </div>
     </section>
 
-    <!-- TAB 4: GITHUB SYNC & JSON EXPORT -->
+    <!-- TAB 5: GITHUB SYNC & JSON EXPORT -->
     <section id="tab-publish" class="tab-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <!-- GitHub Direct Publish Card -->
         <div class="lg:col-span-7 nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-500 dark:text-sky-400 flex items-center justify-center">
+            <div class="w-9 h-9 rounded-xl bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200 flex items-center justify-center">
               <i data-lucide="git-branch" class="w-5 h-5"></i>
             </div>
             <div>
-              <h2 class="text-base font-extrabold text-slate-800 dark:text-white">النشر المباشر إلى GitHub (تحديث فوري)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">يرسل ملف data.json المحدّث مباشرة إلى مستودعك عبر GitHub API</p>
+              <h2 class="text-base font-extrabold text-slate-800 dark:text-white">النشر المباشر إلى GitHub (بيانات + صور)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">نفس التوكن يرفع الصور إلى <code dir="ltr">images/</code> ويحدّث <code dir="ltr">data.json</code> فوراً</p>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div class="space-y-1">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم حساب GitHub (Owner)</label>
-              <input type="text" id="gh-owner" placeholder="مثال: hamzadev" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
+              <input type="text" id="gh-owner" value="halbgom" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
             </div>
             <div class="space-y-1">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم المستودع (Repo)</label>
-              <input type="text" id="gh-repo" placeholder="مثال: hamzadev.github.io" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
+              <input type="text" id="gh-repo" value="halbgom.github.io" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
             </div>
             <div class="space-y-1">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الفرع (Branch)</label>
               <input type="text" id="gh-branch" value="main" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
             </div>
             <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">مسار الملف</label>
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">مسار ملف البيانات</label>
               <input type="text" id="gh-path" value="data.json" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
             </div>
           </div>
 
           <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">GitHub Personal Access Token (بصلاحية Contents: Read & Write)</label>
-            <input type="password" id="gh-token" placeholder="github_pat_..." dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm font-mono" />
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ التوكن محلياً في متصفحك فقط ولا يُرفع أبداً داخل كود الموقع.</p>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">GitHub Personal Access Token</label>
+            <input type="password" id="gh-token" placeholder="ghp_... أو github_pat_..." dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm font-mono" />
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ محلياً في متصفحك فقط ولا يُرفع أبداً داخل المستودع.</p>
           </div>
 
           <div id="gh-status-box" class="hidden rounded-2xl p-3.5 text-xs font-bold"></div>
@@ -308,18 +509,17 @@
               <span>نشر التعديلات مباشرة إلى GitHub</span>
             </button>
             <button type="button" id="gh-load-btn" class="btn-nova-ghost px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all">
-              <i data-lucide="refresh-cw" class="w-4 h-4 text-indigo-500 dark:text-sky-400"></i>
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-zinc-700 dark:text-zinc-200"></i>
               <span>جلب البيانات الحالية من GitHub</span>
             </button>
           </div>
         </div>
 
-        <!-- Manual Export & Preview Card -->
         <div class="lg:col-span-5 nova-panel rounded-[26px] p-5 sm:p-6 flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <h2 class="text-base font-extrabold text-slate-800 dark:text-white">تصدير يدوي لملف data.json</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              إذا كنت لا تريد استخدام Token، حمّل ملف <code dir="ltr" class="font-bold text-indigo-500 dark:text-sky-400">data.json</code> وارفعه يدوياً بجانب <code dir="ltr" class="font-bold">index.html</code> في مستودعك.
+              تقدر أيضاً تنزّل نسخة احتياطية من <code dir="ltr" class="font-bold text-zinc-700 dark:text-zinc-200">data.json</code> أو تنسخ الكود في أي وقت.
             </p>
             <div class="flex flex-wrap gap-2">
               <button type="button" id="export-json-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
@@ -327,7 +527,7 @@
                 <span>تحميل data.json</span>
               </button>
               <button type="button" id="copy-json-btn" class="btn-nova-ghost px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
-                <i data-lucide="copy" class="w-3.5 h-3.5 text-indigo-500 dark:text-sky-400"></i>
+                <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200"></i>
                 <span>نسخ JSON</span>
               </button>
             </div>
@@ -343,7 +543,7 @@
 
   </div>
 
-  <!-- Edit / Confirm Modal -->
+  <!-- Modal -->
   <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-md p-4">
     <div class="nova-panel rounded-[26px] max-w-2xl w-full p-5 sm:p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
       <button type="button" id="modal-close-btn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full nova-subcard flex items-center justify-center">
@@ -368,8 +568,43 @@
         heroTitle2: 'STUDIO',
         heroTagline: 'تطوير تطبيقات أندرويد حديثة • واجهات زجاجية وتجربة استخدام نظيفة',
         heroSubtitle: 'حمّل أحدث نسخ Release الموقّعة من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.',
+        primaryBtnText: 'تصفح التطبيقات',
+        secondaryBtnText: 'طريقة التثبيت',
+        heroImage: '',
         studioQuote: '«جودة التطبيق لا تقتصر على مظهره الجميل فحسب، بل في خفّته وسهولة وصوله للمستخدم بأمان.»',
+        footerHeading: 'جاهز لنشر تطبيقاتك بشكل احترافي ومباشر؟',
+        footerDescription: 'صفحة واحدة خفيفة وجاهزة للرفع على GitHub Pages مع دعم كامل لتحديث روابط الإصدارات بسهولة.',
         footerLocation: 'الأردن • تطوير تطبيقات أندرويد'
+      },
+      metrics: [
+        { value: 'API 26+', label: 'أندرويد 8.0 فأحدث', icon: 'smartphone' },
+        { value: 'Release', label: 'نسخ رسمية موقّعة', icon: 'shield-check' },
+        { value: 'مباشر', label: 'عبر GitHub Releases', icon: 'zap' },
+        { value: '100%', label: 'بدون إعلانات مزعجة', icon: 'award' }
+      ],
+      installSteps: [
+        { id: 1, title: 'تحميل ملف APK المباشر', detail: 'اضغط زر التحميل في بطاقة التطبيق', pct: 100 },
+        { id: 2, title: 'فتح الملف من التنزيلات', detail: 'من الإشعارات أو مجلد Downloads', pct: 85 },
+        { id: 3, title: 'السماح من هذا المصدر', detail: 'تفعيل خيار Install unknown apps مرة واحدة', pct: 70 },
+        { id: 4, title: 'الضغط على تثبيت ثم فتح', detail: 'التحديثات القادمة تثبّت فوق التطبيق مباشرة', pct: 95 }
+      ],
+      techStack: [
+        { name: 'Kotlin', icon: 'code-2', color: 'text-indigo-500' },
+        { name: 'Compose', icon: 'layers', color: 'text-sky-500' },
+        { name: 'Liquid UI', icon: 'sparkles', color: 'text-cyan-500' },
+        { name: 'Room DB', icon: 'database', color: 'text-blue-500' },
+        { name: 'ExoPlayer', icon: 'play-circle', color: 'text-indigo-400' },
+        { name: 'Firebase', icon: 'flame', color: 'text-amber-500' },
+        { name: 'R8 Shrink', icon: 'shield', color: 'text-emerald-500' },
+        { name: 'GitHub', icon: 'git-branch', color: 'text-slate-700 dark:text-slate-200' },
+        { name: 'Android', icon: 'smartphone', color: 'text-teal-500' }
+      ],
+      securityPillars: {
+        top: 'توقيع Release رسمي',
+        right: 'تحديثات مباشرة',
+        left: 'فحص SHA-256',
+        bottom: 'تجربة خالية من الإعلانات',
+        note: 'كل ملف APK يُفحص ويُوقّع قبل رفعه على GitHub.'
       },
       apps: [
         {
@@ -385,6 +620,7 @@
           buildType: 'نسخة Release موقّعة',
           icon: '',
           banner: '',
+          screenshots: [],
           downloadUrl: 'https://github.com/USERNAME/REPO/releases/latest/download/sakina-release.apk',
           isPlaceholderUrl: true,
           description: 'مواقيت الصلاة والأذان، القرآن الكريم قراءةً واستماعاً، القبلة، الأذكار، و7 ودجت للشاشة الرئيسية بوضع الضيف.',
@@ -410,6 +646,7 @@
           buildType: 'قيد التطوير',
           icon: '',
           banner: '',
+          screenshots: [],
           downloadUrl: '',
           isPlaceholderUrl: true,
           description: 'نعمل على تطوير أدوات خفيفة ومفيدة للاستخدام اليومي، ويمكنك إضافتها هنا بسهولة من لوحة التحكم.',
@@ -430,6 +667,7 @@
           buildType: 'إرشادات سريعة',
           icon: '',
           banner: '',
+          screenshots: [],
           downloadUrl: '',
           isPlaceholderUrl: false,
           description: 'تعرّف على خطوات السماح بالتثبيت من مصادر غير معروفة وتحديث تطبيقاتك دون فقدان البيانات.',
@@ -458,7 +696,19 @@
       ]
     };
 
-    let cmsData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    function mergeWithDefaults(incoming) {
+      return {
+        site: { ...DEFAULT_DATA.site, ...(incoming.site || {}) },
+        metrics: Array.isArray(incoming.metrics) && incoming.metrics.length ? incoming.metrics : JSON.parse(JSON.stringify(DEFAULT_DATA.metrics)),
+        installSteps: Array.isArray(incoming.installSteps) && incoming.installSteps.length ? incoming.installSteps : JSON.parse(JSON.stringify(DEFAULT_DATA.installSteps)),
+        techStack: Array.isArray(incoming.techStack) && incoming.techStack.length ? incoming.techStack : JSON.parse(JSON.stringify(DEFAULT_DATA.techStack)),
+        securityPillars: { ...DEFAULT_DATA.securityPillars, ...(incoming.securityPillars || {}) },
+        apps: (Array.isArray(incoming.apps) ? incoming.apps : DEFAULT_DATA.apps).map(a => ({ screenshots: [], ...a })),
+        faq: Array.isArray(incoming.faq) ? incoming.faq : JSON.parse(JSON.stringify(DEFAULT_DATA.faq))
+      };
+    }
+
+    let cmsData = mergeWithDefaults(DEFAULT_DATA);
 
     function saveDraftLocally() {
       try {
@@ -473,7 +723,7 @@
         if (saved) {
           const parsed = JSON.parse(saved);
           if (parsed && parsed.site && Array.isArray(parsed.apps)) {
-            cmsData = parsed;
+            cmsData = mergeWithDefaults(parsed);
           }
         }
       } catch (e) {}
@@ -488,7 +738,7 @@
       window.__toastTimer = setTimeout(() => {
         toast.classList.add('hidden');
         toast.classList.remove('flex');
-      }, 2600);
+      }, 2800);
     }
 
     function copyText(text, successMsg) {
@@ -534,16 +784,138 @@
       if (pre) pre.textContent = JSON.stringify(cmsData, null, 2);
     }
 
+    // Compress image on canvas & upload directly to GitHub images/ folder
+    function compressImageFile(file, maxWidth = 1280, quality = 0.84) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('تعذّر قراءة الصورة'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('ملف الصورة غير صالح'));
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadImageToGitHub(file, prefix) {
+      saveGhConfig();
+      const owner = document.getElementById('gh-owner').value.trim();
+      const repo = document.getElementById('gh-repo').value.trim();
+      const branch = document.getElementById('gh-branch').value.trim() || 'main';
+      const token = document.getElementById('gh-token').value.trim();
+
+      showToast('جاري ضغط الصورة ورفعها...');
+      const { dataUrl, base64 } = await compressImageFile(file);
+
+      if (!owner || !repo || !token) {
+        showToast('تم تحميل الصورة للمعاينة محلياً (أدخل التوكن في تبويب النشر لرفعها إلى GitHub)');
+        return dataUrl;
+      }
+
+      const safeName = `${prefix}-${Date.now()}.jpg`;
+      const path = `images/${safeName}`;
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: {
+            'Accept': 'application/vnd.github+json',
+            'Authorization': `Bearer ${token}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            message: `Upload ${path} via Hamza Dev Studio Admin`,
+            content: base64,
+            branch: branch
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(err.message || ('HTTP ' + res.status));
+        }
+        showToast('تم رفع الصورة إلى GitHub بنجاح!');
+        return `./${path}`;
+      } catch (err) {
+        showToast('تعذّر الرفع إلى GitHub (' + err.message + ')');
+        return dataUrl;
+      }
+    }
+
     function populateGeneralFields() {
       const s = cmsData.site;
       document.getElementById('field-studioName').value = s.studioName || '';
       document.getElementById('field-statusBadge').value = s.statusBadge || '';
       document.getElementById('field-heroTitle1').value = s.heroTitle1 || '';
       document.getElementById('field-heroTitle2').value = s.heroTitle2 || '';
+      document.getElementById('field-primaryBtnText').value = s.primaryBtnText || '';
+      document.getElementById('field-secondaryBtnText').value = s.secondaryBtnText || '';
       document.getElementById('field-heroTagline').value = s.heroTagline || '';
       document.getElementById('field-heroSubtitle').value = s.heroSubtitle || '';
+      document.getElementById('field-heroImage').value = s.heroImage || '';
       document.getElementById('field-studioQuote').value = s.studioQuote || '';
+      document.getElementById('field-footerHeading').value = s.footerHeading || '';
+      document.getElementById('field-footerDescription').value = s.footerDescription || '';
       document.getElementById('field-footerLocation').value = s.footerLocation || '';
+    }
+
+    function renderSectionsEditor() {
+      // Metrics
+      document.getElementById('admin-metrics-list').innerHTML = cmsData.metrics.map((m, idx) => `
+        <div class="nova-subcard rounded-2xl p-3 space-y-2">
+          <span class="text-[10px] font-bold text-slate-400">البطاقة ${idx + 1}</span>
+          <input type="text" data-metric-val="${idx}" value="${(m.value || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-sm font-bold" placeholder="القيمة" />
+          <input type="text" data-metric-lbl="${idx}" value="${(m.label || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" placeholder="الوصف" />
+        </div>
+      `).join('');
+
+      // Install Steps
+      document.getElementById('admin-install-list').innerHTML = cmsData.installSteps.map((st, idx) => `
+        <div class="nova-subcard rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <div class="sm:col-span-5">
+            <input type="text" data-inst-title="${idx}" value="${(st.title || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs font-bold" placeholder="عنوان الخطوة" />
+          </div>
+          <div class="sm:col-span-5">
+            <input type="text" data-inst-detail="${idx}" value="${(st.detail || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" placeholder="التفاصيل" />
+          </div>
+          <div class="sm:col-span-2">
+            <input type="number" min="10" max="100" data-inst-pct="${idx}" value="${st.pct || 80}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs text-center" />
+          </div>
+        </div>
+      `).join('');
+
+      // Tech Stack
+      document.getElementById('admin-tech-list').innerHTML = cmsData.techStack.map((t, idx) => `
+        <div class="flex items-center gap-2">
+          <input type="text" data-tech-name="${idx}" value="${(t.name || '').replace(/"/g, '&quot;')}" class="nova-input flex-1 px-3 py-1.5 rounded-xl text-xs font-bold" />
+          <button type="button" data-tech-del="${idx}" class="btn-nova-ghost p-2 rounded-xl text-rose-500" aria-label="حذف">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Security Pillars
+      const sp = cmsData.securityPillars;
+      document.getElementById('admin-security-list').innerHTML = `
+        <input type="text" data-sec-key="top" value="${(sp.top || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة العلوية" />
+        <input type="text" data-sec-key="right" value="${(sp.right || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة اليمنى" />
+        <input type="text" data-sec-key="left" value="${(sp.left || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة اليسرى" />
+        <input type="text" data-sec-key="bottom" value="${(sp.bottom || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة السفلية" />
+        <input type="text" data-sec-key="note" value="${(sp.note || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs" placeholder="الملاحظة السفلية" />
+      `;
+
+      if (window.lucide) window.lucide.createIcons();
     }
 
     function renderAppsList() {
@@ -556,23 +928,25 @@
       list.innerHTML = cmsData.apps.map((app, idx) => {
         const statusLabel = app.status === 'available' ? 'متاح للتحميل' : (app.status === 'guide' ? 'بطاقة دليل' : 'قريباً');
         const statusColor = app.status === 'available' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-600 dark:text-amber-300';
+        const shotCount = (app.screenshots || []).length;
         return `
           <div class="nova-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-sky-300">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">${String(idx + 1).padStart(2, '0')}</span>
                 <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">${app.name}</h3>
                 <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusColor}">${statusLabel}</span>
                 <span class="text-[11px] font-bold text-slate-400">${app.version}</span>
+                ${shotCount ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">${shotCount} لقطة شاشة</span>` : ''}
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400">${app.description}</p>
-              ${app.downloadUrl ? `<p class="text-[11px] font-mono text-indigo-500 dark:text-sky-400 break-all" dir="ltr">${app.downloadUrl}</p>` : ''}
+              ${app.downloadUrl ? `<p class="text-[11px] font-mono text-zinc-700 dark:text-zinc-200 break-all" dir="ltr">${app.downloadUrl}</p>` : ''}
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
               <button type="button" data-app-edit="${idx}" class="btn-nova-primary px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                <span>تعديل</span>
+                <span>تعديل وصور</span>
               </button>
               <button type="button" data-app-delete="${idx}" class="btn-nova-ghost px-3 py-2 rounded-full text-xs font-bold text-rose-500 hover:bg-rose-500/10 inline-flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -600,13 +974,16 @@
         buildType: 'نسخة Release موقّعة',
         icon: '',
         banner: '',
+        screenshots: [],
         downloadUrl: '',
         isPlaceholderUrl: false,
         description: '',
         features: [],
         changelog: [],
         sha256: ''
-      } : cmsData.apps[idx];
+      } : JSON.parse(JSON.stringify(cmsData.apps[idx]));
+
+      let draftScreenshots = Array.isArray(app.screenshots) ? [...app.screenshots] : [];
 
       openModal(`
         <form id="app-editor-form" class="space-y-4">
@@ -647,19 +1024,51 @@
           </div>
 
           <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط تحميل ملف الـ APK المباشر (من GitHub Releases)</label>
-            <input type="url" name="downloadUrl" value="${(app.downloadUrl || '').replace(/"/g, '&quot;')}" placeholder="https://github.com/user/repo/releases/latest/download/app.apk" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط تحميل ملف الـ APK المباشر</label>
+            <input type="url" name="downloadUrl" value="${(app.downloadUrl || '').replace(/"/g, '&quot;')}" placeholder="https://github.com/halbgom/halbgom.github.io/releases/download/..." dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
           </div>
 
+          <!-- Icon & Banner Direct Uploaders -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط صورة الأيقونة (اختياري)</label>
-              <input type="text" name="icon" value="${(app.icon || '').replace(/"/g, '&quot;')}" placeholder="اتركه فارغاً للأيقونة الافتراضية" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-xs" />
+            <div class="nova-subcard rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">أيقونة التطبيق</span>
+                <label class="btn-nova-primary px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span>رفع</span>
+                  <input type="file" id="upload-app-icon" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <input type="text" name="icon" id="input-app-icon" value="${(app.icon || '').replace(/"/g, '&quot;')}" placeholder="رابط أو مسار الصورة" dir="ltr" class="nova-input w-full px-2.5 py-1.5 rounded-xl text-[11px] font-mono" />
             </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط صورة الغلاف (اختياري)</label>
-              <input type="text" name="banner" value="${(app.banner || '').replace(/"/g, '&quot;')}" placeholder="اتركه فارغاً للغلاف الافتراضي" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-xs" />
+
+            <div class="nova-subcard rounded-2xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">صورة الغلاف (Banner)</span>
+                <label class="btn-nova-primary px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
+                  <i data-lucide="upload" class="w-3 h-3"></i>
+                  <span>رفع</span>
+                  <input type="file" id="upload-app-banner" accept="image/*" class="hidden" />
+                </label>
+              </div>
+              <input type="text" name="banner" id="input-app-banner" value="${(app.banner || '').replace(/"/g, '&quot;')}" placeholder="رابط أو مسار الصورة" dir="ltr" class="nova-input w-full px-2.5 py-1.5 rounded-xl text-[11px] font-mono" />
             </div>
+          </div>
+
+          <!-- Screenshots Gallery Uploader -->
+          <div class="nova-subcard rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">معرض لقطات شاشة التطبيق (Screenshots)</span>
+                <span class="block text-[10px] text-slate-500 dark:text-slate-400">تظهر للزوار عند الضغط على «التفاصيل» في بطاقة التطبيق</span>
+              </div>
+              <label class="btn-nova-primary px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
+                <i data-lucide="images" class="w-3.5 h-3.5"></i>
+                <span>رفع لقطات شاشة</span>
+                <input type="file" id="upload-app-shots" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+            <div id="modal-shots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
           </div>
 
           <div class="space-y-1">
@@ -689,6 +1098,52 @@
         </form>
       `);
 
+      function renderModalShots() {
+        const box = document.getElementById('modal-shots-grid');
+        if (!draftScreenshots.length) {
+          box.innerHTML = '<p class="col-span-full text-[11px] text-slate-400">لا توجد لقطات شاشة مضافة بعد.</p>';
+          return;
+        }
+        box.innerHTML = draftScreenshots.map((src, i) => `
+          <div class="relative rounded-xl overflow-hidden border border-slate-300/40 aspect-[9/16] bg-slate-900">
+            <img src="${src}" alt="لقطة ${i + 1}" class="w-full h-full object-cover" />
+            <button type="button" data-rm-shot="${i}" class="absolute top-1 left-1 w-6 h-6 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center">×</button>
+          </div>
+        `).join('');
+      }
+      renderModalShots();
+
+      document.getElementById('modal-shots-grid').addEventListener('click', (e) => {
+        const rm = e.target.closest('[data-rm-shot]');
+        if (!rm) return;
+        draftScreenshots.splice(Number(rm.dataset.rmShot), 1);
+        renderModalShots();
+      });
+
+      document.getElementById('upload-app-icon').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const url = await uploadImageToGitHub(f, (app.id || 'app') + '-icon');
+        document.getElementById('input-app-icon').value = url;
+      });
+
+      document.getElementById('upload-app-banner').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const url = await uploadImageToGitHub(f, (app.id || 'app') + '-banner');
+        document.getElementById('input-app-banner').value = url;
+      });
+
+      document.getElementById('upload-app-shots').addEventListener('change', async (e) => {
+        const files = Array.from(e.target.files || []);
+        for (let i = 0; i < files.length; i++) {
+          const url = await uploadImageToGitHub(files[i], (app.id || 'app') + '-shot');
+          draftScreenshots.push(url);
+          renderModalShots();
+        }
+        e.target.value = '';
+      });
+
       document.getElementById('cancel-app-modal').addEventListener('click', closeModal);
       document.getElementById('app-editor-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -706,6 +1161,7 @@
           isPlaceholderUrl: !dlUrl || dlUrl.includes('USERNAME/REPO'),
           icon: (fd.get('icon') || '').trim(),
           banner: (fd.get('banner') || '').trim(),
+          screenshots: draftScreenshots,
           description: (fd.get('description') || '').trim(),
           features: (fd.get('features') || '').split(',').map(x => x.trim()).filter(Boolean),
           changelog: (fd.get('changelog') || '').split('\n').map(x => x.trim()).filter(Boolean),
@@ -721,7 +1177,7 @@
         saveDraftLocally();
         renderAppsList();
         closeModal();
-        showToast(isNew ? 'تمت إضافة التطبيق بنجاح' : 'تم تحديث بيانات التطبيق');
+        showToast(isNew ? 'تمت إضافة التطبيق بنجاح' : 'تم تحديث التطبيق والصور');
       });
     }
 
@@ -848,9 +1304,10 @@
         const json = await res.json();
         const decoded = JSON.parse(base64ToUtf8(json.content));
         if (decoded && decoded.site && Array.isArray(decoded.apps)) {
-          cmsData = decoded;
+          cmsData = mergeWithDefaults(decoded);
           saveDraftLocally();
           populateGeneralFields();
+          renderSectionsEditor();
           renderAppsList();
           renderFaqList();
           setGhStatus('تم جلب البيانات بنجاح من مستودع GitHub!', false);
@@ -858,7 +1315,7 @@
           setGhStatus('الملف موجود لكن صيغته غير مطابقة لبنية data.json.', true);
         }
       } catch (err) {
-        setGhStatus('تعذّر جلب الملف من GitHub (' + err.message + '). تأكد من اسم المستودع ووجود ملف data.json.', true);
+        setGhStatus('تعذّر جلب الملف من GitHub (' + err.message + ').', true);
       }
     }
 
@@ -892,7 +1349,7 @@
         }
 
         const body = {
-          message: 'Update data.json via Hamza Dev Studio Admin Panel',
+          message: 'Update data.json via Hamza Dev Studio Admin v2',
           content: utf8ToBase64(JSON.stringify(cmsData, null, 2)),
           branch: branch
         };
@@ -904,7 +1361,7 @@
           throw new Error(errData.message || ('HTTP ' + putRes.status));
         }
 
-        setGhStatus('تم نشر التعديلات بنجاح! ستظهر على موقعك في GitHub Pages خلال دقيقة.', false);
+        setGhStatus('تم نشر التعديلات بنجاح! ستظهر على موقعك خلال دقيقة.', false);
         showToast('تم النشر على GitHub بنجاح');
       } catch (err) {
         setGhStatus('فشل النشر إلى GitHub: ' + err.message, true);
@@ -915,6 +1372,7 @@
       loadDraftLocally();
       loadGhConfig();
       populateGeneralFields();
+      renderSectionsEditor();
       renderAppsList();
       renderFaqList();
       updateJsonPreview();
@@ -956,19 +1414,60 @@
         if (delBtn) confirmDeleteApp(Number(delBtn.dataset.appDelete));
       });
 
+      document.getElementById('upload-hero-image').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const url = await uploadImageToGitHub(f, 'hero');
+        document.getElementById('field-heroImage').value = url;
+        cmsData.site.heroImage = url;
+        saveDraftLocally();
+      });
+
       document.getElementById('save-general-btn').addEventListener('click', () => {
         cmsData.site = {
           studioName: document.getElementById('field-studioName').value.trim(),
           statusBadge: document.getElementById('field-statusBadge').value.trim(),
           heroTitle1: document.getElementById('field-heroTitle1').value.trim(),
           heroTitle2: document.getElementById('field-heroTitle2').value.trim(),
+          primaryBtnText: document.getElementById('field-primaryBtnText').value.trim(),
+          secondaryBtnText: document.getElementById('field-secondaryBtnText').value.trim(),
           heroTagline: document.getElementById('field-heroTagline').value.trim(),
           heroSubtitle: document.getElementById('field-heroSubtitle').value.trim(),
+          heroImage: document.getElementById('field-heroImage').value.trim(),
           studioQuote: document.getElementById('field-studioQuote').value.trim(),
+          footerHeading: document.getElementById('field-footerHeading').value.trim(),
+          footerDescription: document.getElementById('field-footerDescription').value.trim(),
           footerLocation: document.getElementById('field-footerLocation').value.trim()
         };
         saveDraftLocally();
-        showToast('تم حفظ نصوص الصفحة في المسودة');
+        showToast('تم حفظ جميع نصوص الصفحة في المسودة');
+      });
+
+      // Live bindings for Sections tab
+      document.getElementById('tab-sections').addEventListener('input', (e) => {
+        const el = e.target;
+        if (el.dataset.metricVal !== undefined) cmsData.metrics[Number(el.dataset.metricVal)].value = el.value;
+        if (el.dataset.metricLbl !== undefined) cmsData.metrics[Number(el.dataset.metricLbl)].label = el.value;
+        if (el.dataset.instTitle !== undefined) cmsData.installSteps[Number(el.dataset.instTitle)].title = el.value;
+        if (el.dataset.instDetail !== undefined) cmsData.installSteps[Number(el.dataset.instDetail)].detail = el.value;
+        if (el.dataset.instPct !== undefined) cmsData.installSteps[Number(el.dataset.instPct)].pct = Math.max(10, Math.min(100, Number(el.value) || 80));
+        if (el.dataset.techName !== undefined) cmsData.techStack[Number(el.dataset.techName)].name = el.value;
+        if (el.dataset.secKey !== undefined) cmsData.securityPillars[el.dataset.secKey] = el.value;
+        saveDraftLocally();
+      });
+
+      document.getElementById('add-tech-btn').addEventListener('click', () => {
+        cmsData.techStack.push({ name: 'تقنية جديدة', icon: 'sparkles', color: 'text-indigo-500' });
+        saveDraftLocally();
+        renderSectionsEditor();
+      });
+
+      document.getElementById('admin-tech-list').addEventListener('click', (e) => {
+        const del = e.target.closest('[data-tech-del]');
+        if (!del) return;
+        cmsData.techStack.splice(Number(del.dataset.techDel), 1);
+        saveDraftLocally();
+        renderSectionsEditor();
       });
 
       document.getElementById('add-faq-btn').addEventListener('click', () => {
@@ -1012,9 +1511,10 @@
           try {
             const parsed = JSON.parse(reader.result);
             if (!parsed.site || !Array.isArray(parsed.apps)) throw new Error('صيغة غير صالحة');
-            cmsData = parsed;
+            cmsData = mergeWithDefaults(parsed);
             saveDraftLocally();
             populateGeneralFields();
+            renderSectionsEditor();
             renderAppsList();
             renderFaqList();
             showToast('تم استيراد data.json بنجاح');
