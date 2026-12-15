@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم الشاملة v2 | Hamza Dev Studio CMS</title>
+  <title>لوحة التحكم الشاملة | Hamza Dev Studio CMS</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
@@ -20,11 +20,9 @@
     };
   </script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
 
-    :root {
-      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    :root { --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1); }
 
     body {
       font-family: 'Tajawal', 'Inter', 'Segoe UI', Tahoma, sans-serif;
@@ -33,213 +31,100 @@
         radial-gradient(at 14% 8%, rgba(255, 255, 255, 0.92) 0px, transparent 52%),
         radial-gradient(at 86% 12%, rgba(185, 192, 204, 0.72) 0px, transparent 50%),
         radial-gradient(at 50% 48%, rgba(244, 246, 249, 0.85) 0px, transparent 58%),
-        radial-gradient(at 80% 88%, rgba(164, 171, 184, 0.52) 0px, transparent 52%),
-        radial-gradient(at 18% 85%, rgba(255, 255, 255, 0.75) 0px, transparent 48%);
+        radial-gradient(at 80% 88%, rgba(164, 171, 184, 0.52) 0px, transparent 52%);
       background-attachment: fixed;
       color: #181a1f;
-      transition: background-color 0.45s var(--ease-liquid), color 0.35s var(--ease-liquid);
     }
 
     html.dark body {
       background-color: #0e1014;
       background-image:
         radial-gradient(at 15% 10%, rgba(226, 232, 240, 0.09) 0px, transparent 48%),
-        radial-gradient(at 85% 15%, rgba(148, 155, 168, 0.11) 0px, transparent 52%),
-        radial-gradient(at 50% 85%, rgba(100, 108, 122, 0.10) 0px, transparent 55%);
+        radial-gradient(at 85% 15%, rgba(148, 155, 168, 0.11) 0px, transparent 52%);
       color: #eef0f3;
     }
 
-    /* True Apple-inspired Liquid Glass Panel */
     .nova-panel {
-      position: relative;
-      background: linear-gradient(140deg, rgba(255, 255, 255, 0.72) 0%, rgba(235, 238, 243, 0.44) 48%, rgba(219, 224, 232, 0.54) 100%);
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.76) 0%, rgba(235, 238, 243, 0.48) 48%, rgba(219, 224, 232, 0.56) 100%);
       backdrop-filter: blur(28px) saturate(165%);
       -webkit-backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      box-shadow:
-        0 24px 56px -26px rgba(24, 28, 36, 0.28),
-        0 2px 10px -2px rgba(24, 28, 36, 0.08),
-        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-        inset 0 -1px 0 rgba(110, 118, 132, 0.20);
-      transition: transform 0.4s var(--ease-liquid), box-shadow 0.4s var(--ease-liquid), border-color 0.35s ease;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      box-shadow: 0 22px 52px -26px rgba(24, 28, 36, 0.28), inset 0 1.5px 0 rgba(255, 255, 255, 0.96);
     }
 
     html.dark .nova-panel {
-      background: linear-gradient(140deg, rgba(36, 40, 48, 0.68) 0%, rgba(22, 25, 31, 0.56) 52%, rgba(30, 34, 42, 0.62) 100%);
+      background: linear-gradient(140deg, rgba(36, 40, 48, 0.72) 0%, rgba(22, 25, 31, 0.60) 100%);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        0 26px 60px -26px rgba(0, 0, 0, 0.78),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+      box-shadow: 0 26px 60px -26px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .nova-subcard {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.66) 0%, rgba(232, 236, 242, 0.46) 100%);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.70) 0%, rgba(232, 236, 242, 0.48) 100%);
       border: 1px solid rgba(255, 255, 255, 0.88);
-      box-shadow:
-        0 12px 28px -18px rgba(24, 28, 36, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92);
-      transition: transform 0.38s var(--ease-liquid), box-shadow 0.38s var(--ease-liquid), background 0.3s ease;
-    }
-
-    .nova-subcard:hover {
-      box-shadow:
-        0 18px 36px -18px rgba(24, 28, 36, 0.30),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
+      box-shadow: 0 10px 24px -16px rgba(24, 28, 36, 0.22);
     }
 
     html.dark .nova-subcard {
-      background: linear-gradient(145deg, rgba(44, 48, 58, 0.56) 0%, rgba(28, 31, 38, 0.48) 100%);
+      background: linear-gradient(145deg, rgba(44, 48, 58, 0.60) 0%, rgba(28, 31, 38, 0.52) 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow:
-        0 14px 32px -18px rgba(0, 0, 0, 0.7),
-        inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    /* Sculpted Liquid Titanium Chrome Title */
-    .chrome-title {
-      font-family: 'Inter', 'Tajawal', sans-serif;
-      background: linear-gradient(180deg, #ffffff 0%, #d4d8df 28%, #6d7380 58%, #eceff3 82%, #3a3f48 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 8px 18px rgba(24, 28, 36, 0.20));
-      -webkit-text-stroke: 0.6px rgba(70, 76, 88, 0.34);
-    }
-
-    html.dark .chrome-title {
-      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 35%, #9ca3af 68%, #f3f4f6 95%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
-      -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.24);
-    }
-
-    /* Brushed Liquid Obsidian Primary Button */
-    .btn-nova-primary {
-      background: linear-gradient(135deg, #2d313a 0%, #15181e 58%, #343944 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow:
-        0 12px 26px -10px rgba(15, 18, 24, 0.55),
-        inset 0 1px 0 rgba(255, 255, 255, 0.30);
-      color: #f8fafc;
-      transition: transform 0.3s var(--ease-liquid), box-shadow 0.3s var(--ease-liquid), filter 0.25s ease;
-    }
-
-    .btn-nova-primary:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px);
-      box-shadow:
-        0 16px 32px -10px rgba(15, 18, 24, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.38);
-    }
-
-    .btn-nova-primary:active {
-      transform: scale(0.97);
-    }
-
-    html.dark .btn-nova-primary {
-      background: linear-gradient(135deg, #f3f4f6 0%, #d1d5db 55%, #ffffff 100%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 12px 28px -10px rgba(255, 255, 255, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 1);
-      color: #111318;
-    }
-
-    /* Frosted Silver Glass Secondary Button */
-    .btn-nova-ghost {
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      color: #262a33;
-      box-shadow: 0 6px 16px -8px rgba(24, 28, 36, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      transition: transform 0.3s var(--ease-liquid), background 0.25s ease, box-shadow 0.3s ease;
-    }
-
-    .btn-nova-ghost:hover {
-      background: rgba(255, 255, 255, 0.88);
-      transform: translateY(-1.5px);
-    }
-
-    .btn-nova-ghost:active {
-      transform: scale(0.97);
-    }
-
-    html.dark .btn-nova-ghost {
-      background: rgba(45, 50, 60, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e5e7eb;
-      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    }
-
-    html.dark .btn-nova-ghost:hover {
-      background: rgba(64, 70, 82, 0.78);
-    }
-
-    .progress-bar-fill {
-      background: linear-gradient(90deg, #3f4552 0%, #7d8596 55%, #b8c0ce 100%);
-    }
-
-    html.dark .progress-bar-fill {
-      background: linear-gradient(90deg, #9ca3af 0%, #e5e7eb 100%);
-    }
-
-    .hero-image-mask {
-      mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 66%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 66%, transparent 100%);
-    }
-
-    @keyframes liquidFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    .liquid-float {
-      animation: liquidFloat 5.5s ease-in-out infinite;
-    }
-
-    @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.95) translateY(8px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    #app-modal.flex > div, #admin-modal.flex > div {
-      animation: modalPop 0.28s var(--ease-liquid) forwards;
-    }
-
-    .faq-content {
-      transition: max-height 0.34s var(--ease-liquid), opacity 0.28s ease;
-      overflow: hidden;
     }
 
     .nova-input {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(148, 155, 168, 0.36);
       color: #181a1f;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .nova-input:focus {
       outline: none;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.98);
       border-color: #3f4552;
       box-shadow: 0 0 0 3px rgba(63, 69, 82, 0.14);
     }
 
     html.dark .nova-input {
-      background: rgba(20, 23, 29, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 23, 29, 0.80);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #f1f5f9;
     }
 
-    html.dark .nova-input:focus {
-      border-color: #d1d5db;
-      box-shadow: 0 0 0 3px rgba(209, 213, 219, 0.16);
+    .btn-nova-primary {
+      background: linear-gradient(135deg, #2d313a 0%, #15181e 58%, #343944 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 26px -10px rgba(15, 18, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      color: #f8fafc;
+      transition: transform 0.25s var(--ease-liquid), filter 0.2s ease;
+    }
+
+    .btn-nova-primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    html.dark .btn-nova-primary {
+      background: linear-gradient(135deg, #f3f4f6 0%, #d1d5db 55%, #ffffff 100%);
+      color: #111318;
+    }
+
+    .btn-nova-ghost {
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      color: #262a33;
+      transition: transform 0.25s var(--ease-liquid), background 0.2s ease;
+    }
+
+    html.dark .btn-nova-ghost {
+      background: rgba(45, 50, 60, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+    }
+
+    .color-chip {
+      width: 34px;
+      height: 34px;
+      padding: 2px;
+      border-radius: 10px;
+      cursor: pointer;
+      border: 1px solid rgba(148, 155, 168, 0.45);
+      background: transparent;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -247,109 +132,135 @@
 
   <div class="max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-7 space-y-5">
 
-    <!-- Top Header -->
+    <!-- Top Header (Removed Import/Download JSON -> Added Prominent الإحصاءات Button!) -->
     <header class="nova-panel rounded-[26px] px-5 py-4 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-700 via-neutral-800 to-zinc-950 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-400 dark:text-zinc-900 flex items-center justify-center text-white font-extrabold text-sm shadow-md">H</span>
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-zinc-700 via-neutral-800 to-zinc-950 dark:from-zinc-100 dark:via-zinc-300 dark:to-zinc-400 flex items-center justify-center text-white dark:text-zinc-900 font-extrabold text-sm shadow-md">H</span>
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-extrabold text-base text-slate-800 dark:text-white leading-tight">لوحة تحكم Hamza Dev Studio</h1>
-            <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">v2 الشاملة</span>
-          </div>
-          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تحكم كامل بكل النصوص والصور ومعرض التطبيقات عبر <span dir="ltr" class="text-zinc-700 dark:text-zinc-200">data.json</span></p>
+          <h1 class="font-extrabold text-base text-slate-800 dark:text-white leading-tight">لوحة تحكم Hamza Dev Studio</h1>
+          <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تحكم شامل بالنصوص، الألوان، الصور، والإحصاءات</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2 flex-wrap">
-        <label class="btn-nova-ghost px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer hover:opacity-90 transition-opacity">
-          <i data-lucide="upload" class="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200"></i>
-          <span>استيراد JSON</span>
-          <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
-        </label>
-
-        <button type="button" id="quick-download-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>تحميل data.json</span>
+        <button type="button" id="open-analytics-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>الإحصاءات</span>
         </button>
 
         <button type="button" id="theme-toggle" aria-label="تبديل المظهر" class="w-9 h-9 rounded-full nova-subcard flex items-center justify-center">
           <i data-lucide="sun" class="w-4 h-4 text-amber-400 hidden dark:block"></i>
-          <i data-lucide="moon" class="w-4 h-4 text-slate-600 block dark:hidden"></i>
+          <i data-lucide="moon" class="w-4 h-4 text-slate-700 block dark:hidden"></i>
         </button>
       </div>
     </header>
 
     <!-- Navigation Tabs -->
     <nav class="nova-panel rounded-[22px] p-2 flex items-center gap-2 overflow-x-auto" id="admin-tabs">
-      <button type="button" data-tab="apps" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-primary inline-flex items-center gap-2 shrink-0 transition-all">
+      <button type="button" data-tab="apps" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-primary inline-flex items-center gap-2 shrink-0">
         <i data-lucide="smartphone" class="w-4 h-4"></i>
         <span>التطبيقات والمعرض</span>
       </button>
-      <button type="button" data-tab="general" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
+      <button type="button" data-tab="general" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0">
         <i data-lucide="type" class="w-4 h-4"></i>
-        <span>الهيرو والنصوص</span>
+        <span>الهيرو والنصوص والألوان</span>
       </button>
-      <button type="button" data-tab="sections" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
+      <button type="button" data-tab="sections" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0">
         <i data-lucide="layout-grid" class="w-4 h-4"></i>
         <span>الإحصائيات والأقسام</span>
       </button>
-      <button type="button" data-tab="faq" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
+      <button type="button" data-tab="faq" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0">
         <i data-lucide="help-circle" class="w-4 h-4"></i>
         <span>الأسئلة الشائعة</span>
       </button>
-      <button type="button" data-tab="publish" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all">
+      <button type="button" data-tab="publish" class="tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0">
         <i data-lucide="cloud-upload" class="w-4 h-4"></i>
         <span>النشر على GitHub</span>
       </button>
     </nav>
 
-    <!-- TAB 1: APPS & SCREENSHOTS GALLERY MANAGER -->
+    <!-- TAB 1: APPS MANAGER -->
     <section id="tab-apps" class="tab-panel space-y-4">
-      <div class="nova-panel rounded-[26px] p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">التطبيقات، الأيقونات، ولقطات الشاشة</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">ارفع الأيقونة والغلاف ولقطات الشاشة من استوديو جوالك مباشرة إلى مجلد <code dir="ltr">images/</code> في GitHub</p>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">التطبيقات، القصّ والصور، ولقطات الشاشة</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">عند رفع أي صورة أو أيقونة يفتح لك محرر قص وتغيير حجم تلقائياً قبل الرفع إلى GitHub</p>
           </div>
-          <button type="button" id="add-app-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all">
+          <button type="button" id="add-app-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>إضافة تطبيق جديد</span>
           </button>
+        </div>
+
+        <!-- Inline Color Pickers for App Cards -->
+        <div class="nova-subcard rounded-2xl p-3 flex flex-wrap items-center gap-4 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">لون عناوين التطبيقات:</span>
+            <input type="color" data-inline-color="appTitle" class="color-chip" />
+            <button type="button" data-reset-color="appTitle" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-700 dark:text-slate-200">لون وصف التطبيقات:</span>
+            <input type="color" data-inline-color="appDesc" class="color-chip" />
+            <button type="button" data-reset-color="appDesc" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
+          </div>
         </div>
 
         <div id="admin-apps-list" class="space-y-4"></div>
       </div>
     </section>
 
-    <!-- TAB 2: HERO, IMAGES & GENERAL TEXTS -->
+    <!-- TAB 2: HERO & GENERAL TEXTS WITH INLINE COLOR PICKER BESIDE EVERY FIELD -->
     <section id="tab-general" class="tab-panel hidden space-y-4">
       <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-5">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">نصوص الواجهة الرئيسية وصورة الهيرو</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">عدّل كل نصوص الصفحة العليا والفوتر وارفع صورة الهيرو مباشرة من جهازك</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">نصوص الصفحة وألوانها الفردية</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">بجانب كل مربع نص يوجد مربع لاختيار لونه مباشرة (اضغط × لإعادته للون الزجاجي الافتراضي)</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم الاستوديو (الشريط العلوي)</label>
-            <input type="text" id="field-studioName" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-studioName" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="studioName" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="studioName" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">شارة الحالة العلوية</label>
-            <input type="text" id="field-statusBadge" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-statusBadge" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="statusBadge" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="statusBadge" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان البارز — السطر الأول</label>
-            <input type="text" id="field-heroTitle1" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" dir="ltr" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-heroTitle1" dir="ltr" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="heroTitle1" title="لون السطر الأول" class="color-chip" />
+              <button type="button" data-reset-color="heroTitle1" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان البارز — السطر الثاني</label>
-            <input type="text" id="field-heroTitle2" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" dir="ltr" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-heroTitle2" dir="ltr" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="heroTitle2" title="لون السطر الثاني" class="color-chip" />
+              <button type="button" data-reset-color="heroTitle2" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص الزر الأساسي في الهيرو</label>
             <input type="text" id="field-primaryBtnText" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص الزر الثانوي في الهيرو</label>
             <input type="text" id="field-secondaryBtnText" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
@@ -358,71 +269,88 @@
 
         <div class="space-y-1.5">
           <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">العنوان الفرعي تحت الشعار</label>
-          <input type="text" id="field-heroTagline" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+          <div class="flex items-center gap-2">
+            <input type="text" id="field-heroTagline" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+            <input type="color" data-inline-color="heroTagline" title="لون النص" class="color-chip" />
+            <button type="button" data-reset-color="heroTagline" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+          </div>
         </div>
 
         <div class="space-y-1.5">
           <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">وصف الهيرو التعريفي</label>
-          <textarea id="field-heroSubtitle" rows="3" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+          <div class="flex items-start gap-2">
+            <textarea id="field-heroSubtitle" rows="3" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm"></textarea>
+            <input type="color" data-inline-color="heroSubtitle" title="لون النص" class="color-chip mt-1" />
+            <button type="button" data-reset-color="heroSubtitle" title="افتراضي" class="text-xs font-bold text-rose-500 px-1 mt-2">×</button>
+          </div>
         </div>
 
-        <!-- Hero Image Uploader -->
+        <!-- Hero Image Uploader with Cropper -->
         <div class="nova-subcard rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">صورة الهيرو الجانبية (اختياري)</span>
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400">اتركها فارغة لاستخدام الصورة الزجاجية الافتراضية، أو ارفع صورة من جوالك</span>
+              <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">صورة الهيرو الجانبية (مع القص وتغيير الحجم)</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">ارفع صورة من جوالك وقصّها بالحجم المثالي مباشرة</span>
             </div>
             <label class="btn-nova-primary px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-              <span>رفع صورة من الجوال</span>
+              <i data-lucide="crop" class="w-3.5 h-3.5"></i>
+              <span>اختيار وقصّ صورة</span>
               <input type="file" id="upload-hero-image" accept="image/*" class="hidden" />
             </label>
           </div>
-          <input type="text" id="field-heroImage" dir="ltr" placeholder="./images/hero.jpg أو رابط صورة مباشر" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
+          <input type="text" id="field-heroImage" dir="ltr" placeholder="./images/hero.jpg أو اتركه فارغاً للافتراضي" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الاقتباس في شريط الإحصائيات</label>
-            <input type="text" id="field-studioQuote" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-studioQuote" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="studioQuote" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="studioQuote" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">عنوان الفوتر السفلي</label>
-            <input type="text" id="field-footerHeading" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-footerHeading" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="footerHeading" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="footerHeading" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">وصف الفوتر</label>
-            <input type="text" id="field-footerDescription" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-footerDescription" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="footerDescription" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="footerDescription" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الموقع / سطر المعلومات</label>
-            <input type="text" id="field-footerLocation" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <div class="flex items-center gap-2">
+              <input type="text" id="field-footerLocation" class="nova-input flex-1 px-3.5 py-2.5 rounded-xl text-sm" />
+              <input type="color" data-inline-color="footerLocation" title="لون النص" class="color-chip" />
+              <button type="button" data-reset-color="footerLocation" title="افتراضي" class="text-xs font-bold text-rose-500 px-1">×</button>
+            </div>
           </div>
+
           <div class="space-y-1.5">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نص زر التواصل مع المطور</label>
-            <input type="text" id="field-contactBtnText" placeholder="مثال: تواصل مع المطور" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
+            <input type="text" id="field-contactBtnText" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm" />
           </div>
-          <div class="space-y-1.5">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط التواصل (واتساب، تليجرام، إيميل، أو GitHub)</label>
-            <input type="text" id="field-contactUrl" dir="ltr" placeholder="https://wa.me/... أو mailto:..." class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm font-mono" />
-          </div>
-        </div>
 
-        <!-- Per-Text Color Controls -->
-        <div class="nova-subcard rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">ألوان النصوص (تحكم فردي لكل نص في المعرض)</span>
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400">اختر لوناً مخصصاً لأي نص أو اضغط «افتراضي» لإعادته للون الزجاجي الأصلي</span>
-            </div>
-            <button type="button" id="reset-all-colors-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-[11px] font-bold">إعادة كل الألوان للافتراضي</button>
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">رابط التواصل (واتساب، تليجرام، إيميل)</label>
+            <input type="text" id="field-contactUrl" dir="ltr" class="nova-input w-full px-3.5 py-2.5 rounded-xl text-sm font-mono" />
           </div>
-          <div id="admin-colors-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
         </div>
 
         <div class="flex justify-end pt-2">
-          <button type="button" id="save-general-btn" class="btn-nova-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all">
+          <button type="button" id="save-general-btn" class="btn-nova-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
             <i data-lucide="save" class="w-4 h-4"></i>
             <span>حفظ التعديلات في المسودة</span>
           </button>
@@ -430,133 +358,183 @@
       </div>
     </section>
 
-    <!-- TAB 3: METRICS, INSTALL STEPS, TECH STACK, SECURITY PILLARS -->
+    <!-- TAB 3: METRICS (3), INSTALL STEPS, SECURITY PILLARS -->
     <section id="tab-sections" class="tab-panel hidden space-y-5">
-      <!-- 4 Metrics -->
       <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
-        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">شريط الإحصائيات (4 بطاقات)</h2>
-        <div id="admin-metrics-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-800 dark:text-white">شريط الإحصائيات (3 بطاقات)</h2>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold">لون النصوص:</span>
+            <input type="color" data-inline-color="metrics" class="color-chip" />
+            <button type="button" data-reset-color="metrics" class="text-rose-500 font-bold">×</button>
+          </div>
+        </div>
+        <div id="admin-metrics-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- 4 Install Steps -->
       <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
-        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">خطوات التثبيت السريع</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-800 dark:text-white">خطوات التثبيت السريع</h2>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold">لون النصوص:</span>
+            <input type="color" data-inline-color="install" class="color-chip" />
+            <button type="button" data-reset-color="install" class="text-rose-500 font-bold">×</button>
+          </div>
+        </div>
         <div id="admin-install-list" class="space-y-3"></div>
       </div>
 
-      <!-- Security Pillars -->
       <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-3">
-        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">معايير الأمان والجودة (4 نقاط)</h2>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-800 dark:text-white">معايير الأمان والجودة (4 نقاط)</h2>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-bold">لون النصوص:</span>
+            <input type="color" data-inline-color="security" class="color-chip" />
+            <button type="button" data-reset-color="security" class="text-rose-500 font-bold">×</button>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="admin-security-list"></div>
       </div>
     </section>
 
     <!-- TAB 4: FAQ MANAGER -->
     <section id="tab-faq" class="tab-panel hidden space-y-4">
-      <div class="nova-panel rounded-[26px] p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">إدارة الأسئلة الشائعة</h2>
             <p class="text-xs text-slate-500 dark:text-slate-400">أضف أو عدّل الأسئلة التي تظهر لزوار صفحة التحميل</p>
           </div>
-          <button type="button" id="add-faq-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>إضافة سؤال جديد</span>
-          </button>
+          <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="font-bold">لون النصوص:</span>
+              <input type="color" data-inline-color="faq" class="color-chip" />
+              <button type="button" data-reset-color="faq" class="text-rose-500 font-bold">×</button>
+            </div>
+            <button type="button" id="add-faq-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>إضافة سؤال</span>
+            </button>
+          </div>
         </div>
-
         <div id="admin-faq-list" class="space-y-3"></div>
       </div>
     </section>
 
-    <!-- TAB 5: GITHUB SYNC & JSON EXPORT -->
+    <!-- TAB 5: GITHUB SYNC -->
     <section id="tab-publish" class="tab-panel hidden space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div class="lg:col-span-7 nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200 flex items-center justify-center">
-              <i data-lucide="git-branch" class="w-5 h-5"></i>
-            </div>
-            <div>
-              <h2 class="text-base font-extrabold text-slate-800 dark:text-white">النشر المباشر إلى GitHub (بيانات + صور)</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">نفس التوكن يرفع الصور إلى <code dir="ltr">images/</code> ويحدّث <code dir="ltr">data.json</code> فوراً</p>
-            </div>
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-zinc-900/10 dark:bg-white/10 flex items-center justify-center">
+            <i data-lucide="git-branch" class="w-5 h-5"></i>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم حساب GitHub (Owner)</label>
-              <input type="text" id="gh-owner" value="halbgom" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم المستودع (Repo)</label>
-              <input type="text" id="gh-repo" value="halbgom.github.io" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الفرع (Branch)</label>
-              <input type="text" id="gh-branch" value="main" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">مسار ملف البيانات</label>
-              <input type="text" id="gh-path" value="data.json" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
-            </div>
-          </div>
-
-          <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">GitHub Personal Access Token</label>
-            <input type="password" id="gh-token" placeholder="ghp_... أو github_pat_..." dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm font-mono" />
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ محلياً في متصفحك فقط ولا يُرفع أبداً داخل المستودع.</p>
-          </div>
-
-          <div id="gh-status-box" class="hidden rounded-2xl p-3.5 text-xs font-bold"></div>
-
-          <div class="flex flex-wrap items-center gap-2.5 pt-1">
-            <button type="button" id="gh-publish-btn" class="btn-nova-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all">
-              <i data-lucide="rocket" class="w-4 h-4"></i>
-              <span>نشر التعديلات مباشرة إلى GitHub</span>
-            </button>
-            <button type="button" id="gh-load-btn" class="btn-nova-ghost px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all">
-              <i data-lucide="refresh-cw" class="w-4 h-4 text-zinc-700 dark:text-zinc-200"></i>
-              <span>جلب البيانات الحالية من GitHub</span>
-            </button>
+          <div>
+            <h2 class="text-base font-extrabold text-slate-800 dark:text-white">النشر المباشر إلى GitHub (بيانات + صور)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">يرفع الصور المقصوصة إلى <code dir="ltr">images/</code> ويحدّث <code dir="ltr">data.json</code> فوراً</p>
           </div>
         </div>
 
-        <div class="lg:col-span-5 nova-panel rounded-[26px] p-5 sm:p-6 flex flex-col justify-between gap-4">
-          <div class="space-y-3">
-            <h2 class="text-base font-extrabold text-slate-800 dark:text-white">تصدير يدوي لملف data.json</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              تقدر أيضاً تنزّل نسخة احتياطية من <code dir="ltr" class="font-bold text-zinc-700 dark:text-zinc-200">data.json</code> أو تنسخ الكود في أي وقت.
-            </p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" id="export-json-btn" class="btn-nova-primary px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                <span>تحميل data.json</span>
-              </button>
-              <button type="button" id="copy-json-btn" class="btn-nova-ghost px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
-                <i data-lucide="copy" class="w-3.5 h-3.5 text-zinc-700 dark:text-zinc-200"></i>
-                <span>نسخ JSON</span>
-              </button>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم حساب GitHub (Owner)</label>
+            <input type="text" id="gh-owner" value="halbgom" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
           </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">اسم المستودع (Repo)</label>
+            <input type="text" id="gh-repo" value="halbgom.github.io" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الفرع (Branch)</label>
+            <input type="text" id="gh-branch" value="main" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">مسار ملف البيانات</label>
+            <input type="text" id="gh-path" value="data.json" dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
 
-          <div class="space-y-1.5">
-            <span class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">معاينة ملف data.json الحالي:</span>
-            <pre id="json-preview" dir="ltr" class="p-3.5 rounded-2xl bg-slate-900 text-sky-200 text-[11px] font-mono max-h-60 overflow-auto border border-slate-700"></pre>
-          </div>
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">GitHub Personal Access Token</label>
+          <input type="password" id="gh-token" placeholder="ghp_... أو github_pat_..." dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm font-mono" />
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ محلياً في متصفحك فقط ولا يُرفع أبداً داخل المستودع.</p>
+        </div>
+
+        <div id="gh-status-box" class="hidden rounded-2xl p-3.5 text-xs font-bold"></div>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button type="button" id="gh-publish-btn" class="btn-nova-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
+            <i data-lucide="rocket" class="w-4 h-4"></i>
+            <span>نشر التعديلات مباشرة إلى GitHub</span>
+          </button>
+          <button type="button" id="gh-load-btn" class="btn-nova-ghost px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>جلب البيانات الحالية من GitHub</span>
+          </button>
         </div>
       </div>
     </section>
 
   </div>
 
-  <!-- Modal -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-md p-4">
+  <!-- General Modal (App Editor / Analytics / Delete Confirm) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 backdrop-blur-md p-3 sm:p-4">
     <div class="nova-panel rounded-[26px] max-w-2xl w-full p-5 sm:p-6 relative shadow-2xl max-h-[90vh] overflow-y-auto">
       <button type="button" id="modal-close-btn" aria-label="إغلاق" class="absolute top-4 left-4 w-9 h-9 rounded-full nova-subcard flex items-center justify-center">
-        <i data-lucide="x" class="w-4 h-4 text-slate-700 dark:text-slate-200"></i>
+        <i data-lucide="x" class="w-4 h-4"></i>
       </button>
       <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Image Crop & Resize Modal -->
+  <div id="crop-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-md p-3 sm:p-4">
+    <div class="nova-panel rounded-[26px] max-w-lg w-full p-5 space-y-4 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-slate-800 dark:text-white">قصّ وتعديل حجم الصورة</h3>
+        <button type="button" id="crop-cancel-btn" class="w-8 h-8 rounded-full nova-subcard flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-500 dark:text-slate-400">اسحب الصورة بإصبعك لتحريكها داخل الإطار، واستخدم شريط التكبير لضبط المقاس.</p>
+
+      <div class="flex justify-center">
+        <canvas id="crop-canvas" width="320" height="320" class="rounded-2xl border-2 border-white/80 shadow-lg bg-zinc-900 touch-none cursor-grab max-w-full"></canvas>
+      </div>
+
+      <!-- Aspect Ratio Presets -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5" id="crop-ratios">
+        <button type="button" data-ratio="1" class="crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-ghost">1:1 (أيقونة)</button>
+        <button type="button" data-ratio="1.777" class="crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-ghost">16:9 (غلاف)</button>
+        <button type="button" data-ratio="1.333" class="crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-ghost">4:3 (هيرو)</button>
+        <button type="button" data-ratio="0.5625" class="crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-ghost">9:16 (لقطة شاشة)</button>
+      </div>
+
+      <!-- Zoom & Output Resolution -->
+      <div class="space-y-2.5">
+        <div class="flex items-center gap-3">
+          <span class="text-xs font-bold shrink-0">التكبير:</span>
+          <input type="range" id="crop-zoom" min="1" max="3" step="0.05" value="1" class="flex-1 accent-zinc-800 dark:accent-zinc-200" />
+          <span id="crop-zoom-val" class="text-xs font-mono w-10 text-left">1.0x</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-xs font-bold">دقة الحفظ (الحجم):</span>
+          <select id="crop-size-select" class="nova-input px-3 py-1.5 rounded-xl text-xs font-bold">
+            <option value="512">512px (ممتاز للأيقونات)</option>
+            <option value="1080" selected>1080px (متوازن وسريع)</option>
+            <option value="1440">1440px (دقة عالية)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="crop-cancel-btn2" class="btn-nova-ghost px-4 py-2 rounded-full text-xs font-bold">إلغاء</button>
+        <button type="button" id="crop-confirm-btn" class="btn-nova-primary px-5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>قصّ ورفع الصورة</span>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -574,7 +552,7 @@
         heroTitle1: 'HAMZA DEV',
         heroTitle2: 'STUDIO',
         heroTagline: 'تطوير تطبيقات أندرويد حديثة • واجهات زجاجية وتجربة استخدام نظيفة',
-        heroSubtitle: 'حمّل أحدث نسخ Release الموقّعة من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.',
+        heroSubtitle: 'حمّل أحدث النسخ الرسمية الموقّعة من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.',
         primaryBtnText: 'تصفح التطبيقات',
         secondaryBtnText: 'طريقة التثبيت',
         heroImage: '',
@@ -584,37 +562,26 @@
         footerLocation: 'الأردن • تطوير تطبيقات أندرويد',
         contactBtnText: 'تواصل مع المطور',
         contactUrl: 'https://github.com/halbgom',
+        analyticsDbUrl: '',
         colors: {}
       },
       metrics: [
-        { value: 'API 26+', label: 'أندرويد 8.0 فأحدث', icon: 'smartphone' },
-        { value: 'Release', label: 'نسخ رسمية موقّعة', icon: 'shield-check' },
-        { value: 'مباشر', label: 'عبر GitHub Releases', icon: 'zap' },
-        { value: '100%', label: 'بدون إعلانات مزعجة', icon: 'award' }
+        { value: 'نسخ رسمية', label: 'موقّعة وآمنة' },
+        { value: 'مباشر', label: 'عبر GitHub Releases' },
+        { value: '100%', label: 'بدون إعلانات مزعجة' }
       ],
       installSteps: [
-        { id: 1, title: 'تحميل ملف APK المباشر', detail: 'اضغط زر التحميل في بطاقة التطبيق', pct: 100 },
+        { id: 1, title: 'تحميل ملف APK المباشر', detail: 'ادخل لصفحة التطبيق واضغط زر التحميل', pct: 100 },
         { id: 2, title: 'فتح الملف من التنزيلات', detail: 'من الإشعارات أو مجلد Downloads', pct: 85 },
         { id: 3, title: 'السماح من هذا المصدر', detail: 'تفعيل خيار Install unknown apps مرة واحدة', pct: 70 },
         { id: 4, title: 'الضغط على تثبيت ثم فتح', detail: 'التحديثات القادمة تثبّت فوق التطبيق مباشرة', pct: 95 }
       ],
-      techStack: [
-        { name: 'Kotlin', icon: 'code-2', color: 'text-indigo-500' },
-        { name: 'Compose', icon: 'layers', color: 'text-sky-500' },
-        { name: 'Liquid UI', icon: 'sparkles', color: 'text-cyan-500' },
-        { name: 'Room DB', icon: 'database', color: 'text-blue-500' },
-        { name: 'ExoPlayer', icon: 'play-circle', color: 'text-indigo-400' },
-        { name: 'Firebase', icon: 'flame', color: 'text-amber-500' },
-        { name: 'R8 Shrink', icon: 'shield', color: 'text-emerald-500' },
-        { name: 'GitHub', icon: 'git-branch', color: 'text-slate-700 dark:text-slate-200' },
-        { name: 'Android', icon: 'smartphone', color: 'text-teal-500' }
-      ],
       securityPillars: {
-        top: 'توقيع Release رسمي',
+        top: 'توقيع رسمي موثوق',
         right: 'تحديثات مباشرة',
-        left: 'فحص SHA-256',
+        left: 'تحميل سريع ومباشر',
         bottom: 'تجربة خالية من الإعلانات',
-        note: 'كل ملف APK يُفحص ويُوقّع قبل رفعه على GitHub.'
+        note: 'جميع النسخ الرسمية تُفحص وتُوقّع قبل نشرها.'
       },
       apps: [
         {
@@ -624,10 +591,10 @@
           tagline: 'تطبيق إسلامي شامل بواجهة زجاجية عصرية',
           category: 'islamic',
           status: 'available',
-          version: 'v1.0.0',
-          minAndroid: 'Android 8.0+',
+          version: 'v1.4.0',
+          minAndroid: 'أندرويد',
           packageId: 'com.hamzadev.sakina',
-          buildType: 'نسخة Release موقّعة',
+          buildType: 'نسخة رسمية موقّعة',
           icon: '',
           banner: '',
           screenshots: [],
@@ -636,82 +603,32 @@
           description: 'مواقيت الصلاة والأذان، القرآن الكريم قراءةً واستماعاً، القبلة، الأذكار، و7 ودجت للشاشة الرئيسية بوضع الضيف.',
           features: ['مواقيت الصلاة', 'القرآن الكريم', '7 ودجت'],
           changelog: [
-            'إطلاق الإصدار الأول المستقر بواجهة زجاجية عصرية (Liquid Glass).',
-            'تفعيل ضغط الكود والموارد عبر R8 لأداء أسرع وحجم أخف.',
-            'دعم وضع الضيف مع خيار تسجيل الدخول بحساب جوجل للمزامنة.',
-            'تضمين 7 ودجت متنوعة لمواقيت الصلاة والأذكار.'
-          ],
-          sha256: 'أضف بصمة SHA-256 لملف sakina-release.apk هنا بعد التوقيع'
-        },
-        {
-          id: 'next-app',
-          number: '02',
-          name: 'تطبيقات قادمة',
-          tagline: 'أدوات أندرويد عملية قيد التطوير',
-          category: 'upcoming',
-          status: 'coming_soon',
-          version: 'قريباً',
-          minAndroid: 'Android 8.0+',
-          packageId: 'com.hamzadev.next',
-          buildType: 'قيد التطوير',
-          icon: '',
-          banner: '',
-          screenshots: [],
-          downloadUrl: '',
-          isPlaceholderUrl: true,
-          description: 'نعمل على تطوير أدوات خفيفة ومفيدة للاستخدام اليومي، ويمكنك إضافتها هنا بسهولة من لوحة التحكم.',
-          features: ['أداء سريع', 'تصميم عربي'],
-          changelog: [],
-          sha256: ''
-        },
-        {
-          id: 'install-card',
-          number: '03',
-          name: 'دليل التثبيت المباشر',
-          tagline: 'تثبيت وتحديث ملفات APK بأمان',
-          category: 'upcoming',
-          status: 'guide',
-          version: '4 خطوات',
-          minAndroid: 'كل الأجهزة',
-          packageId: 'APK Guide',
-          buildType: 'إرشادات سريعة',
-          icon: '',
-          banner: '',
-          screenshots: [],
-          downloadUrl: '',
-          isPlaceholderUrl: false,
-          description: 'تعرّف على خطوات السماح بالتثبيت من مصادر غير معروفة وتحديث تطبيقاتك دون فقدان البيانات.',
-          features: ['بدون حذف البيانات', 'آمن 100%'],
-          changelog: [],
-          sha256: ''
+            'إطلاق الإصدار المستقر بواجهة زجاجية عصرية (Liquid Glass).',
+            'تحسين الأداء وتقليل حجم التطبيق.',
+            'دعم وضع الضيف مع خيار تسجيل الدخول بحساب جوجل للمزامنة.'
+          ]
         }
       ],
       faq: [
         {
           q: 'لماذا أُحمّل التطبيق من هذه الصفحة بدلاً من Google Play؟',
-          a: 'نوفر النسخ المباشرة هنا لتجربة التطبيق والاستفادة منه مبكراً قبل إتمام إجراءات النشر الرسمية على متجر Google Play، وتُستضاف الملفات مباشرة عبر GitHub Releases بدون أي وسطاء أو إعلانات.'
+          a: 'نوفر النسخ المباشرة هنا لتجربة التطبيق والاستفادة منه مبكراً قبل إتمام إجراءات النشر الرسمية على متجر Google Play، بدون أي وسطاء أو إعلانات.'
         },
         {
           q: 'هل ملف الـ APK آمن على جهازي؟',
-          a: 'نعم، جميع النسخ المنشورة هنا هي نسخ Release رسمية موقّعة مباشرة من استوديو حمزة للتطوير (Hamza Dev Studio). كما يمكنك مطابقة بصمة SHA-256 للملف من نافذة تفاصيل الإصدار.'
-        },
-        {
-          q: 'كيف أُحدّث التطبيق عند صدور إصدار جديد؟',
-          a: 'ما عليك سوى تحميل ملف الـ APK للإصدار الجديد وتثبيته مباشرة فوق التطبيق المثبّت حالياً دون حذفه، وستبقى إعداداتك وبياناتك محفوظة كما هي.'
-        },
-        {
-          q: 'تظهر رسالة "قد يكون هذا الملف ضاراً" عند التحميل من المتصفح، هل هذا طبيعي؟',
-          a: 'نعم، يعرض متصفح كروم وأندرويد هذا التنبيه تلقائياً لأي ملف APK يتم تحميله من خارج المتجر الرسمي بغض النظر عن مصدره. اضغط «التنزيل على أي حال» ثم أكمل التثبيت.'
+          a: 'نعم، جميع النسخ المنشورة هنا هي نسخ رسمية موقّعة مباشرة من استوديو حمزة للتطوير (Hamza Dev Studio).'
         }
       ]
     };
 
     function mergeWithDefaults(incoming) {
+      const incMetrics = Array.isArray(incoming.metrics)
+        ? incoming.metrics.filter(m => !(m.value || '').toUpperCase().includes('API 26')).slice(0, 3)
+        : [];
       return {
         site: { ...DEFAULT_DATA.site, ...(incoming.site || {}), colors: { ...(incoming.site && incoming.site.colors ? incoming.site.colors : {}) } },
-        metrics: Array.isArray(incoming.metrics) && incoming.metrics.length ? incoming.metrics : JSON.parse(JSON.stringify(DEFAULT_DATA.metrics)),
+        metrics: incMetrics.length === 3 ? incMetrics : JSON.parse(JSON.stringify(DEFAULT_DATA.metrics)),
         installSteps: Array.isArray(incoming.installSteps) && incoming.installSteps.length ? incoming.installSteps : JSON.parse(JSON.stringify(DEFAULT_DATA.installSteps)),
-        techStack: Array.isArray(incoming.techStack) && incoming.techStack.length ? incoming.techStack : JSON.parse(JSON.stringify(DEFAULT_DATA.techStack)),
         securityPillars: { ...DEFAULT_DATA.securityPillars, ...(incoming.securityPillars || {}) },
         apps: (Array.isArray(incoming.apps) ? incoming.apps : DEFAULT_DATA.apps).map(a => ({ screenshots: [], ...a })),
         faq: Array.isArray(incoming.faq) ? incoming.faq : JSON.parse(JSON.stringify(DEFAULT_DATA.faq))
@@ -721,10 +638,7 @@
     let cmsData = mergeWithDefaults(DEFAULT_DATA);
 
     function saveDraftLocally() {
-      try {
-        localStorage.setItem('hamzadev_cms_draft', JSON.stringify(cmsData));
-      } catch (e) {}
-      updateJsonPreview();
+      try { localStorage.setItem('hamzadev_cms_draft', JSON.stringify(cmsData)); } catch (e) {}
     }
 
     function loadDraftLocally() {
@@ -732,9 +646,7 @@
         const saved = localStorage.getItem('hamzadev_cms_draft');
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && parsed.site && Array.isArray(parsed.apps)) {
-            cmsData = mergeWithDefaults(parsed);
-          }
+          if (parsed && parsed.site && Array.isArray(parsed.apps)) cmsData = mergeWithDefaults(parsed);
         }
       } catch (e) {}
     }
@@ -742,75 +654,162 @@
     function showToast(msg) {
       const toast = document.getElementById('toast');
       document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
+      toast.classList.remove('hidden'); toast.classList.add('flex');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 2800);
-    }
-
-    function copyText(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (e) {
-        showToast('تعذّر النسخ تلقائياً');
-      }
-      document.body.removeChild(ta);
+      window.__toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2800);
     }
 
     function openModal(html) {
       const modal = document.getElementById('admin-modal');
       document.getElementById('modal-body').innerHTML = html;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      modal.classList.remove('hidden'); modal.classList.add('flex');
       if (window.lucide) window.lucide.createIcons();
     }
 
     function closeModal() {
       const modal = document.getElementById('admin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      modal.classList.add('hidden'); modal.classList.remove('flex');
     }
 
-    function updateJsonPreview() {
-      const pre = document.getElementById('json-preview');
-      if (pre) pre.textContent = JSON.stringify(cmsData, null, 2);
-    }
-
-    // Compress image on canvas & upload directly to GitHub images/ folder
-    function compressImageFile(file, maxWidth = 1280, quality = 0.84) {
-      return new Promise((resolve, reject) => {
+    // --- INTERACTIVE IMAGE CROP & RESIZE ENGINE ---
+    function openImageCropper(file, defaultRatio = 1, defaultOutputSize = 1080) {
+      return new Promise((resolve) => {
         const reader = new FileReader();
-        reader.onerror = () => reject(new Error('تعذّر قراءة الصورة'));
         reader.onload = () => {
           const img = new Image();
-          img.onerror = () => reject(new Error('ملف الصورة غير صالح'));
           img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
+            const modal = document.getElementById('crop-modal');
+            const canvas = document.getElementById('crop-canvas');
             const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({ dataUrl, base64: dataUrl.split(',')[1] });
+            const zoomSlider = document.getElementById('crop-zoom');
+            const zoomVal = document.getElementById('crop-zoom-val');
+            const sizeSelect = document.getElementById('crop-size-select');
+
+            let ratio = defaultRatio;
+            let zoom = 1;
+            let offsetX = 0;
+            let offsetY = 0;
+            let dragging = false;
+            let lastX = 0, lastY = 0;
+
+            sizeSelect.value = String(defaultOutputSize);
+            zoomSlider.value = '1';
+            zoomVal.textContent = '1.0x';
+
+            function applyCanvasRatio(r) {
+              ratio = r;
+              const maxBox = 300;
+              if (r >= 1) {
+                canvas.width = maxBox;
+                canvas.height = Math.round(maxBox / r);
+              } else {
+                canvas.height = maxBox;
+                canvas.width = Math.round(maxBox * r);
+              }
+              offsetX = 0; offsetY = 0;
+              document.querySelectorAll('.crop-ratio-btn').forEach(b => {
+                const active = Math.abs(Number(b.dataset.ratio) - r) < 0.05;
+                b.className = active
+                  ? 'crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-primary'
+                  : 'crop-ratio-btn px-3 py-1 rounded-full text-[11px] font-bold btn-nova-ghost';
+              });
+              drawPreview();
+            }
+
+            function drawPreview() {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              const baseScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+              const scale = baseScale * zoom;
+              const drawW = img.width * scale;
+              const drawH = img.height * scale;
+              const x = (canvas.width - drawW) / 2 + offsetX;
+              const y = (canvas.height - drawH) / 2 + offsetY;
+              ctx.drawImage(img, x, y, drawW, drawH);
+
+              // Subtle rule-of-thirds crop guide
+              ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(canvas.width / 3, 0); ctx.lineTo(canvas.width / 3, canvas.height);
+              ctx.moveTo((canvas.width * 2) / 3, 0); ctx.lineTo((canvas.width * 2) / 3, canvas.height);
+              ctx.moveTo(0, canvas.height / 3); ctx.lineTo(canvas.width, canvas.height / 3);
+              ctx.moveTo(0, (canvas.height * 2) / 3); ctx.lineTo(canvas.width, (canvas.height * 2) / 3);
+              ctx.stroke();
+            }
+
+            const onDown = (e) => {
+              dragging = true;
+              const pt = e.touches ? e.touches[0] : e;
+              lastX = pt.clientX; lastY = pt.clientY;
+            };
+            const onMove = (e) => {
+              if (!dragging) return;
+              const pt = e.touches ? e.touches[0] : e;
+              offsetX += (pt.clientX - lastX);
+              offsetY += (pt.clientY - lastY);
+              lastX = pt.clientX; lastY = pt.clientY;
+              drawPreview();
+            };
+            const onUp = () => { dragging = false; };
+
+            canvas.onmousedown = onDown;
+            canvas.ontouchstart = onDown;
+            window.addEventListener('mousemove', onMove);
+            window.addEventListener('touchmove', onMove, { passive: true });
+            window.addEventListener('mouseup', onUp);
+            window.addEventListener('touchend', onUp);
+
+            zoomSlider.oninput = () => {
+              zoom = Number(zoomSlider.value);
+              zoomVal.textContent = zoom.toFixed(1) + 'x';
+              drawPreview();
+            };
+
+            document.getElementById('crop-ratios').onclick = (e) => {
+              const btn = e.target.closest('.crop-ratio-btn');
+              if (!btn) return;
+              applyCanvasRatio(Number(btn.dataset.ratio));
+            };
+
+            function cleanup(result) {
+              window.removeEventListener('mousemove', onMove);
+              window.removeEventListener('touchmove', onMove);
+              window.removeEventListener('mouseup', onUp);
+              window.removeEventListener('touchend', onUp);
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+              resolve(result);
+            }
+
+            document.getElementById('crop-cancel-btn').onclick = () => cleanup(null);
+            document.getElementById('crop-cancel-btn2').onclick = () => cleanup(null);
+            document.getElementById('crop-confirm-btn').onclick = () => {
+              const outMax = Number(sizeSelect.value) || 1080;
+              const outCanvas = document.createElement('canvas');
+              if (ratio >= 1) {
+                outCanvas.width = outMax;
+                outCanvas.height = Math.round(outMax / ratio);
+              } else {
+                outCanvas.height = outMax;
+                outCanvas.width = Math.round(outMax * ratio);
+              }
+              const octx = outCanvas.getContext('2d');
+              const factor = outCanvas.width / canvas.width;
+              const baseScale = Math.max(canvas.width / img.width, canvas.height / img.height);
+              const scale = baseScale * zoom * factor;
+              const drawW = img.width * scale;
+              const drawH = img.height * scale;
+              const x = (outCanvas.width - drawW) / 2 + offsetX * factor;
+              const y = (outCanvas.height - drawH) / 2 + offsetY * factor;
+              octx.drawImage(img, x, y, drawW, drawH);
+              const dataUrl = outCanvas.toDataURL('image/jpeg', 0.86);
+              cleanup({ dataUrl, base64: dataUrl.split(',')[1] });
+            };
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            applyCanvasRatio(defaultRatio);
+            if (window.lucide) window.lucide.createIcons();
           };
           img.src = reader.result;
         };
@@ -818,23 +817,23 @@
       });
     }
 
-    async function uploadImageToGitHub(file, prefix) {
+    async function cropAndUploadToGitHub(file, prefix, defaultRatio = 1, defaultSize = 1080) {
+      const cropped = await openImageCropper(file, defaultRatio, defaultSize);
+      if (!cropped) return null;
+
       saveGhConfig();
       const owner = document.getElementById('gh-owner').value.trim();
       const repo = document.getElementById('gh-repo').value.trim();
       const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const token = document.getElementById('gh-token').value.trim();
 
-      showToast('جاري ضغط الصورة ورفعها...');
-      const { dataUrl, base64 } = await compressImageFile(file);
-
       if (!owner || !repo || !token) {
-        showToast('تم تحميل الصورة للمعاينة محلياً (أدخل التوكن في تبويب النشر لرفعها إلى GitHub)');
-        return dataUrl;
+        showToast('تم القص محلياً (أدخل التوكن في تبويب النشر لرفعها إلى GitHub)');
+        return cropped.dataUrl;
       }
 
-      const safeName = `${prefix}-${Date.now()}.jpg`;
-      const path = `images/${safeName}`;
+      showToast('جاري رفع الصورة المقصوصة إلى GitHub...');
+      const path = `images/${prefix}-${Date.now()}.jpg`;
       const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
 
       try {
@@ -846,59 +845,180 @@
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
-            message: `Upload ${path} via Hamza Dev Studio Admin`,
-            content: base64,
+            message: `Upload cropped ${path} via Admin`,
+            content: cropped.base64,
             branch: branch
           })
         });
-        if (!res.ok) {
-          const err = await res.json().catch(() => ({}));
-          throw new Error(err.message || ('HTTP ' + res.status));
-        }
-        showToast('تم رفع الصورة إلى GitHub بنجاح!');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        showToast('تم قصّ الصورة ورفعها إلى GitHub بنجاح!');
         return `./${path}`;
       } catch (err) {
         showToast('تعذّر الرفع إلى GitHub (' + err.message + ')');
-        return dataUrl;
+        return cropped.dataUrl;
       }
     }
 
-
-    const COLOR_FIELDS = [
-      { key: 'studioName', label: 'اسم الاستوديو' },
-      { key: 'statusBadge', label: 'شارة الحالة العلوية' },
-      { key: 'heroTitle', label: 'العنوان البارز (HAMZA DEV)' },
-      { key: 'heroTagline', label: 'العنوان الفرعي للهيرو' },
-      { key: 'heroSubtitle', label: 'وصف الهيرو' },
-      { key: 'metrics', label: 'نصوص الإحصائيات' },
-      { key: 'studioQuote', label: 'اقتباس الاستوديو' },
-      { key: 'appTitle', label: 'عناوين التطبيقات' },
-      { key: 'appDesc', label: 'وصف التطبيقات' },
-      { key: 'install', label: 'نصوص خطوات التثبيت' },
-      { key: 'security', label: 'نصوص معايير الأمان' },
-      { key: 'faq', label: 'نصوص الأسئلة الشائعة' },
-      { key: 'footer', label: 'نصوص الفوتر' }
-    ];
-
-    function renderColorsEditor() {
-      const grid = document.getElementById('admin-colors-grid');
-      if (!grid) return;
-      const colors = cmsData.site.colors || {};
-      grid.innerHTML = COLOR_FIELDS.map(f => {
-        const val = colors[f.key] || '';
-        return `
-          <div class="nova-subcard rounded-xl p-2.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 truncate">${f.label}</span>
-              <span class="block text-[10px] font-mono text-slate-400" dir="ltr">${val || 'افتراضي'}</span>
+    // --- ANALYTICS DASHBOARD MODAL (GitHub Releases Real Downloads + Site Visits + Ratings) ---
+    async function openAnalyticsDashboard() {
+      openModal(`
+        <div class="space-y-5">
+          <div class="flex items-center justify-between gap-2 pl-10">
+            <div class="flex items-center gap-2">
+              <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800 dark:text-white">إحصاءات الموقع والتطبيقات</h3>
             </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <input type="color" data-color-key="${f.key}" value="${val || '#181a1f'}" class="w-7 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
-              ${val ? `<button type="button" data-color-reset="${f.key}" class="text-[10px] font-bold text-rose-500 px-1.5 py-0.5 rounded-md hover:bg-rose-500/10" title="افتراضي">×</button>` : ''}
+            <button type="button" id="refresh-stats-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+              <span>تحديث</span>
+            </button>
+          </div>
+
+          <div id="analytics-content" class="space-y-4">
+            <p class="text-xs text-center text-slate-500 py-6">جاري جلب الإحصاءات الحقيقية من GitHub...</p>
+          </div>
+
+          <!-- Optional Firebase RTDB URL for Worldwide Visits & 5-Star Ratings -->
+          <div class="nova-subcard rounded-2xl p-3.5 space-y-2">
+            <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">مزامنة الزيارات والتقييمات من جميع أجهزة الزوار (اختياري)</span>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">تحميلات الـ APK تُجلب تلقائياً من GitHub Releases. لعدّ زيارات الموقع وتقييمات النجوم عالمياً، الصق رابط Firebase Realtime Database ثم انشر التعديلات:</p>
+            <div class="flex gap-2">
+              <input type="url" id="analytics-db-url" value="${(cmsData.site.analyticsDbUrl || '').replace(/"/g, '&quot;')}" dir="ltr" placeholder="https://your-project-default-rtdb.firebaseio.com" class="nova-input flex-1 px-3 py-1.5 rounded-xl text-xs font-mono" />
+              <button type="button" id="save-analytics-db-btn" class="btn-nova-primary px-3.5 py-1.5 rounded-xl text-xs font-bold">حفظ</button>
+            </div>
+          </div>
+        </div>
+      `);
+
+      document.getElementById('save-analytics-db-btn').addEventListener('click', () => {
+        cmsData.site.analyticsDbUrl = document.getElementById('analytics-db-url').value.trim();
+        saveDraftLocally();
+        showToast('تم حفظ رابط الإحصاءات — اضغط نشر لتفعيله على الموقع');
+        loadAnalyticsData();
+      });
+      document.getElementById('refresh-stats-btn').addEventListener('click', loadAnalyticsData);
+      loadAnalyticsData();
+    }
+
+    async function loadAnalyticsData() {
+      const box = document.getElementById('analytics-content');
+      if (!box) return;
+
+      const owner = document.getElementById('gh-owner').value.trim() || 'halbgom';
+      const repo = document.getElementById('gh-repo').value.trim() || 'halbgom.github.io';
+      const token = document.getElementById('gh-token').value.trim();
+
+      let ghReleases = [];
+      let totalGhDownloads = 0;
+
+      // 1. Fetch REAL worldwide APK download counts straight from GitHub Releases API!
+      try {
+        const headers = { 'Accept': 'application/vnd.github+json' };
+        if (token) headers['Authorization'] = `Bearer ${token}`;
+        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases`, { headers });
+        if (res.ok) {
+          ghReleases = await res.json();
+          ghReleases.forEach(r => {
+            (r.assets || []).forEach(a => { totalGhDownloads += (a.download_count || 0); });
+          });
+        }
+      } catch (e) {}
+
+      // 2. Fetch Visits, Button Clicks, and 5-Star Ratings (Remote Firebase RTDB if set, else Local)
+      let stats = { visits: 0, downloads: {}, ratings: {} };
+      try {
+        const local = JSON.parse(localStorage.getItem('hamzadev_local_stats') || '{}');
+        stats = { visits: local.visits || 0, downloads: local.downloads || {}, ratings: local.ratings || {} };
+      } catch (e) {}
+
+      const dbUrl = (cmsData.site.analyticsDbUrl || '').trim().replace(/\/+$/, '');
+      if (dbUrl && dbUrl.startsWith('https://')) {
+        try {
+          const r = await fetch(`${dbUrl}/hamzadev_stats.json`);
+          if (r.ok) {
+            const remote = await r.json();
+            if (remote) {
+              stats.visits = remote.visits || stats.visits;
+              stats.downloads = remote.downloads || stats.downloads;
+              stats.ratings = remote.ratings || stats.ratings;
+            }
+          }
+        } catch (e) {}
+      }
+
+      const totalClicks = Object.values(stats.downloads || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const effectiveDownloads = Math.max(totalGhDownloads, totalClicks);
+      const convRate = stats.visits > 0 ? Math.min(100, Math.round((effectiveDownloads / stats.visits) * 100)) : 0;
+
+      let totalStarsSum = 0, totalStarsCount = 0;
+      Object.values(stats.ratings || {}).forEach(r => {
+        totalStarsSum += (Number(r.sum) || 0);
+        totalStarsCount += (Number(r.count) || 0);
+      });
+      const avgStars = totalStarsCount > 0 ? (totalStarsSum / totalStarsCount).toFixed(1) : '—';
+
+      const appRows = cmsData.apps.filter(a => a.status === 'available').map(app => {
+        const clicks = Number((stats.downloads || {})[app.id]) || 0;
+        // Match GitHub Release assets containing app id or apk name
+        let ghCount = 0;
+        ghReleases.forEach(rel => {
+          (rel.assets || []).forEach(asset => {
+            if (app.downloadUrl && app.downloadUrl.includes(asset.name)) {
+              ghCount += (asset.download_count || 0);
+            }
+          });
+        });
+        const rObj = (stats.ratings || {})[app.id] || { sum: 0, count: 0 };
+        const appAvg = rObj.count > 0 ? (rObj.sum / rObj.count).toFixed(1) : '—';
+        return `
+          <div class="nova-subcard rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="block font-extrabold text-sm text-slate-800 dark:text-white">${app.name} <span class="text-xs font-normal text-slate-400">(${app.version})</span></span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">نقرات زر التحميل: <strong>${clicks}</strong> • تحميلات GitHub الفعلية: <strong>${ghCount}</strong></span>
+            </div>
+            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 text-xs font-extrabold">
+              <span>★ ${appAvg}</span>
+              <span class="text-[10px] opacity-80">(${rObj.count})</span>
             </div>
           </div>
         `;
       }).join('');
+
+      box.innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="nova-subcard rounded-2xl p-3.5 text-center">
+            <span class="block text-[11px] font-bold text-slate-500">زيارات الموقع</span>
+            <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${stats.visits}</span>
+          </div>
+          <div class="nova-subcard rounded-2xl p-3.5 text-center">
+            <span class="block text-[11px] font-bold text-slate-500">تحميلات GitHub</span>
+            <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${totalGhDownloads}</span>
+          </div>
+          <div class="nova-subcard rounded-2xl p-3.5 text-center">
+            <span class="block text-[11px] font-bold text-slate-500">نسبة التحميل</span>
+            <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${convRate}%</span>
+          </div>
+          <div class="nova-subcard rounded-2xl p-3.5 text-center">
+            <span class="block text-[11px] font-bold text-slate-500">متوسط التقييم</span>
+            <span class="font-display text-2xl font-black text-amber-500">★ ${avgStars}</span>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <h4 class="text-xs font-extrabold text-slate-600 dark:text-slate-300">تفصيل الإحصاءات لكل تطبيق:</h4>
+          ${appRows || '<p class="text-xs text-slate-400">لا توجد تطبيقات متاحة للتحميل بعد.</p>'}
+        </div>
+      `;
+    }
+
+    // --- SYNC INLINE COLOR PICKERS ---
+    function syncInlineColorPickers() {
+      const colors = cmsData.site.colors || {};
+      document.querySelectorAll('input[data-inline-color]').forEach(inp => {
+        const k = inp.dataset.inlineColor;
+        inp.value = colors[k] || '#181a1f';
+        inp.style.opacity = colors[k] ? '1' : '0.45';
+      });
     }
 
     function populateGeneralFields() {
@@ -918,72 +1038,58 @@
       document.getElementById('field-footerLocation').value = s.footerLocation || '';
       document.getElementById('field-contactBtnText').value = s.contactBtnText || '';
       document.getElementById('field-contactUrl').value = s.contactUrl || '';
-      renderColorsEditor();
+      syncInlineColorPickers();
     }
 
     function renderSectionsEditor() {
-      // Metrics
-      document.getElementById('admin-metrics-list').innerHTML = cmsData.metrics.map((m, idx) => `
+      document.getElementById('admin-metrics-list').innerHTML = cmsData.metrics.slice(0, 3).map((m, idx) => `
         <div class="nova-subcard rounded-2xl p-3 space-y-2">
           <span class="text-[10px] font-bold text-slate-400">البطاقة ${idx + 1}</span>
-          <input type="text" data-metric-val="${idx}" value="${(m.value || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-sm font-bold" placeholder="القيمة" />
-          <input type="text" data-metric-lbl="${idx}" value="${(m.label || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" placeholder="الوصف" />
+          <input type="text" data-metric-val="${idx}" value="${(m.value || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-sm font-bold" />
+          <input type="text" data-metric-lbl="${idx}" value="${(m.label || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" />
         </div>
       `).join('');
 
-      // Install Steps
       document.getElementById('admin-install-list').innerHTML = cmsData.installSteps.map((st, idx) => `
         <div class="nova-subcard rounded-2xl p-3 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
-          <div class="sm:col-span-5">
-            <input type="text" data-inst-title="${idx}" value="${(st.title || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs font-bold" placeholder="عنوان الخطوة" />
-          </div>
-          <div class="sm:col-span-5">
-            <input type="text" data-inst-detail="${idx}" value="${(st.detail || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" placeholder="التفاصيل" />
-          </div>
-          <div class="sm:col-span-2">
-            <input type="number" min="10" max="100" data-inst-pct="${idx}" value="${st.pct || 80}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs text-center" />
-          </div>
+          <div class="sm:col-span-5"><input type="text" data-inst-title="${idx}" value="${(st.title || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs font-bold" /></div>
+          <div class="sm:col-span-5"><input type="text" data-inst-detail="${idx}" value="${(st.detail || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs" /></div>
+          <div class="sm:col-span-2"><input type="number" min="10" max="100" data-inst-pct="${idx}" value="${st.pct || 80}" class="nova-input w-full px-3 py-1.5 rounded-xl text-xs text-center" /></div>
         </div>
       `).join('');
 
-
-
-      // Security Pillars
       const sp = cmsData.securityPillars;
       document.getElementById('admin-security-list').innerHTML = `
-        <input type="text" data-sec-key="top" value="${(sp.top || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة العلوية" />
-        <input type="text" data-sec-key="right" value="${(sp.right || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة اليمنى" />
-        <input type="text" data-sec-key="left" value="${(sp.left || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة اليسرى" />
-        <input type="text" data-sec-key="bottom" value="${(sp.bottom || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" placeholder="النقطة السفلية" />
-        <input type="text" data-sec-key="note" value="${(sp.note || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs" placeholder="الملاحظة السفلية" />
+        <input type="text" data-sec-key="top" value="${(sp.top || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" />
+        <input type="text" data-sec-key="right" value="${(sp.right || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" />
+        <input type="text" data-sec-key="left" value="${(sp.left || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" />
+        <input type="text" data-sec-key="bottom" value="${(sp.bottom || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-bold" />
+        <input type="text" data-sec-key="note" value="${(sp.note || '').replace(/"/g, '&quot;')}" class="nova-input sm:col-span-2 w-full px-3 py-2 rounded-xl text-xs" />
       `;
-
-      if (window.lucide) window.lucide.createIcons();
     }
 
     function renderAppsList() {
       const list = document.getElementById('admin-apps-list');
       if (!cmsData.apps.length) {
-        list.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">لا توجد تطبيقات حالياً. اضغط «إضافة تطبيق جديد» للبدء.</p>';
+        list.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">لا توجد تطبيقات حالياً.</p>';
         return;
       }
 
       list.innerHTML = cmsData.apps.map((app, idx) => {
         const statusLabel = app.status === 'available' ? 'متاح للتحميل' : (app.status === 'guide' ? 'بطاقة دليل' : 'قريباً');
-        const statusColor = app.status === 'available' ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-amber-500/15 text-amber-600 dark:text-amber-300';
         const shotCount = (app.screenshots || []).length;
         return `
           <div class="nova-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1.5 flex-1">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-900/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">${String(idx + 1).padStart(2, '0')}</span>
+                <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${String(idx + 1).padStart(2, '0')}</span>
                 <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">${app.name}</h3>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${statusColor}">${statusLabel}</span>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${statusLabel}</span>
                 <span class="text-[11px] font-bold text-slate-400">${app.version}</span>
-                ${shotCount ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-800/10 text-zinc-700 dark:bg-white/10 dark:text-zinc-200">${shotCount} لقطة شاشة</span>` : ''}
+                ${shotCount ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${shotCount} لقطة</span>` : ''}
               </div>
               <p class="text-xs text-slate-500 dark:text-slate-400">${app.description}</p>
-              ${app.downloadUrl ? `<p class="text-[11px] font-mono text-zinc-700 dark:text-zinc-200 break-all" dir="ltr">${app.downloadUrl}</p>` : ''}
+              ${app.downloadUrl ? `<p class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 break-all" dir="ltr">${app.downloadUrl}</p>` : ''}
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -991,7 +1097,7 @@
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                 <span>تعديل وصور</span>
               </button>
-              <button type="button" data-app-delete="${idx}" class="btn-nova-ghost px-3 py-2 rounded-full text-xs font-bold text-rose-500 hover:bg-rose-500/10 inline-flex items-center gap-1">
+              <button type="button" data-app-delete="${idx}" class="btn-nova-ghost px-3 py-2 rounded-full text-xs font-bold text-rose-500 inline-flex items-center gap-1">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 <span>حذف</span>
               </button>
@@ -1007,23 +1113,10 @@
       const app = isNew ? {
         id: 'app-' + Date.now(),
         number: String(cmsData.apps.length + 1).padStart(2, '0'),
-        name: '',
-        tagline: '',
-        category: 'islamic',
-        status: 'available',
-        version: 'v1.0.0',
-        minAndroid: 'Android 8.0+',
-        packageId: 'com.hamzadev.',
-        buildType: 'نسخة Release موقّعة',
-        icon: '',
-        banner: '',
-        screenshots: [],
-        downloadUrl: '',
-        isPlaceholderUrl: false,
-        description: '',
-        features: [],
-        changelog: [],
-        sha256: ''
+        name: '', tagline: '', category: 'islamic', status: 'available',
+        version: 'v1.0.0', minAndroid: 'أندرويد', packageId: 'com.hamzadev.',
+        buildType: 'نسخة رسمية موقّعة', icon: '', banner: '', screenshots: [],
+        downloadUrl: '', isPlaceholderUrl: false, description: '', features: [], changelog: []
       } : JSON.parse(JSON.stringify(cmsData.apps[idx]));
 
       let draftScreenshots = Array.isArray(app.screenshots) ? [...app.screenshots] : [];
@@ -1056,13 +1149,9 @@
                 <option value="upcoming" ${app.category === 'upcoming' ? 'selected' : ''}>قريباً / أدوات</option>
               </select>
             </div>
-            <div class="space-y-1">
+            <div class="space-y-1 sm:col-span-2">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Package ID</label>
               <input type="text" name="packageId" value="${(app.packageId || '').replace(/"/g, '&quot;')}" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
-            </div>
-            <div class="space-y-1">
-              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">أقل إصدار أندرويد</label>
-              <input type="text" name="minAndroid" value="${(app.minAndroid || '').replace(/"/g, '&quot;')}" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm" />
             </div>
           </div>
 
@@ -1071,14 +1160,14 @@
             <input type="url" name="downloadUrl" value="${(app.downloadUrl || '').replace(/"/g, '&quot;')}" placeholder="https://github.com/halbgom/halbgom.github.io/releases/download/..." dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
           </div>
 
-          <!-- Icon & Banner Direct Uploaders -->
+          <!-- Icon & Banner Uploaders with Built-in Cropper -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div class="nova-subcard rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">أيقونة التطبيق</span>
+                <span class="text-xs font-bold">أيقونة التطبيق (1:1)</span>
                 <label class="btn-nova-primary px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
-                  <i data-lucide="upload" class="w-3 h-3"></i>
-                  <span>رفع</span>
+                  <i data-lucide="crop" class="w-3 h-3"></i>
+                  <span>قصّ ورفع</span>
                   <input type="file" id="upload-app-icon" accept="image/*" class="hidden" />
                 </label>
               </div>
@@ -1087,10 +1176,10 @@
 
             <div class="nova-subcard rounded-2xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-200">صورة الغلاف (Banner)</span>
+                <span class="text-xs font-bold">صورة الغلاف (16:9)</span>
                 <label class="btn-nova-primary px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
-                  <i data-lucide="upload" class="w-3 h-3"></i>
-                  <span>رفع</span>
+                  <i data-lucide="crop" class="w-3 h-3"></i>
+                  <span>قصّ ورفع</span>
                   <input type="file" id="upload-app-banner" accept="image/*" class="hidden" />
                 </label>
               </div>
@@ -1098,40 +1187,32 @@
             </div>
           </div>
 
-          <!-- Screenshots Gallery Uploader -->
+          <!-- Screenshots Gallery Uploader with Cropper -->
           <div class="nova-subcard rounded-2xl p-3.5 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">معرض لقطات شاشة التطبيق (Screenshots)</span>
-                <span class="block text-[10px] text-slate-500 dark:text-slate-400">تظهر للزوار عند الضغط على «التفاصيل» في بطاقة التطبيق</span>
-              </div>
+              <span class="text-xs font-extrabold">معرض لقطات شاشة التطبيق</span>
               <label class="btn-nova-primary px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer inline-flex items-center gap-1">
                 <i data-lucide="images" class="w-3.5 h-3.5"></i>
-                <span>رفع لقطات شاشة</span>
-                <input type="file" id="upload-app-shots" accept="image/*" multiple class="hidden" />
+                <span>رفع لقطة شاشة</span>
+                <input type="file" id="upload-app-shots" accept="image/*" class="hidden" />
               </label>
             </div>
             <div id="modal-shots-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2"></div>
           </div>
 
           <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">وصف التطبيق</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">ما الجديد (كل سطر نقطة جديدة)</label>
+            <textarea name="changelog" rows="3" class="nova-input w-full px-3 py-2 rounded-xl text-sm">${(app.changelog || []).join('\n')}</textarea>
+          </div>
+
+          <div class="space-y-1">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">نبذة عن التطبيق</label>
             <textarea name="description" rows="2" class="nova-input w-full px-3 py-2 rounded-xl text-sm">${app.description || ''}</textarea>
           </div>
 
           <div class="space-y-1">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">المميزات (افصل بينها بفاصلة ,)</label>
             <input type="text" name="features" value="${(app.features || []).join(', ').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-sm" />
-          </div>
-
-          <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">سجل التغييرات (كل سطر نقطة جديدة)</label>
-            <textarea name="changelog" rows="3" class="nova-input w-full px-3 py-2 rounded-xl text-sm">${(app.changelog || []).join('\n')}</textarea>
-          </div>
-
-          <div class="space-y-1">
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">بصمة SHA-256 للملف</label>
-            <input type="text" name="sha256" value="${(app.sha256 || '').replace(/"/g, '&quot;')}" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-xs font-mono" />
           </div>
 
           <div class="flex justify-end gap-2 pt-2">
@@ -1164,27 +1245,24 @@
       });
 
       document.getElementById('upload-app-icon').addEventListener('change', async (e) => {
-        const f = e.target.files[0];
+        const f = e.target.files[0]; e.target.value = '';
         if (!f) return;
-        const url = await uploadImageToGitHub(f, (app.id || 'app') + '-icon');
-        document.getElementById('input-app-icon').value = url;
+        const url = await cropAndUploadToGitHub(f, (app.id || 'app') + '-icon', 1, 512);
+        if (url) document.getElementById('input-app-icon').value = url;
       });
 
       document.getElementById('upload-app-banner').addEventListener('change', async (e) => {
-        const f = e.target.files[0];
+        const f = e.target.files[0]; e.target.value = '';
         if (!f) return;
-        const url = await uploadImageToGitHub(f, (app.id || 'app') + '-banner');
-        document.getElementById('input-app-banner').value = url;
+        const url = await cropAndUploadToGitHub(f, (app.id || 'app') + '-banner', 1.777, 1080);
+        if (url) document.getElementById('input-app-banner').value = url;
       });
 
       document.getElementById('upload-app-shots').addEventListener('change', async (e) => {
-        const files = Array.from(e.target.files || []);
-        for (let i = 0; i < files.length; i++) {
-          const url = await uploadImageToGitHub(files[i], (app.id || 'app') + '-shot');
-          draftScreenshots.push(url);
-          renderModalShots();
-        }
-        e.target.value = '';
+        const f = e.target.files[0]; e.target.value = '';
+        if (!f) return;
+        const url = await cropAndUploadToGitHub(f, (app.id || 'app') + '-shot', 0.5625, 1080);
+        if (url) { draftScreenshots.push(url); renderModalShots(); }
       });
 
       document.getElementById('cancel-app-modal').addEventListener('click', closeModal);
@@ -1199,7 +1277,6 @@
           status: fd.get('status'),
           category: fd.get('category'),
           packageId: (fd.get('packageId') || '').trim(),
-          minAndroid: (fd.get('minAndroid') || '').trim() || 'Android 8.0+',
           downloadUrl: dlUrl,
           isPlaceholderUrl: !dlUrl || dlUrl.includes('USERNAME/REPO'),
           icon: (fd.get('icon') || '').trim(),
@@ -1207,20 +1284,14 @@
           screenshots: draftScreenshots,
           description: (fd.get('description') || '').trim(),
           features: (fd.get('features') || '').split(',').map(x => x.trim()).filter(Boolean),
-          changelog: (fd.get('changelog') || '').split('\n').map(x => x.trim()).filter(Boolean),
-          sha256: (fd.get('sha256') || '').trim()
+          changelog: (fd.get('changelog') || '').split('\n').map(x => x.trim()).filter(Boolean)
         };
-
-        if (isNew) {
-          cmsData.apps.push(updated);
-        } else {
-          cmsData.apps[idx] = updated;
-        }
+        if (isNew) cmsData.apps.push(updated); else cmsData.apps[idx] = updated;
         cmsData.apps.forEach((a, i) => { a.number = String(i + 1).padStart(2, '0'); });
         saveDraftLocally();
         renderAppsList();
         closeModal();
-        showToast(isNew ? 'تمت إضافة التطبيق بنجاح' : 'تم تحديث التطبيق والصور');
+        showToast(isNew ? 'تمت إضافة التطبيق بنجاح' : 'تم تحديث التطبيق');
       });
     }
 
@@ -1228,11 +1299,11 @@
       const app = cmsData.apps[idx];
       openModal(`
         <div class="space-y-4">
-          <h3 class="text-base font-extrabold text-slate-800 dark:text-white">تأكيد حذف التطبيق</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">هل أنت متأكد من حذف <strong>${app.name}</strong> من القائمة؟</p>
+          <h3 class="text-base font-extrabold">تأكيد حذف التطبيق</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">هل أنت متأكد من حذف <strong>${app.name}</strong>؟</p>
           <div class="flex justify-end gap-2">
             <button type="button" id="cancel-del" class="btn-nova-ghost px-4 py-2 rounded-full text-xs font-bold">إلغاء</button>
-            <button type="button" id="confirm-del" class="px-5 py-2 rounded-full text-xs font-bold bg-rose-500 text-white hover:bg-rose-600">نعم، احذف</button>
+            <button type="button" id="confirm-del" class="px-5 py-2 rounded-full text-xs font-bold bg-rose-500 text-white">نعم، احذف</button>
           </div>
         </div>
       `);
@@ -1240,10 +1311,7 @@
       document.getElementById('confirm-del').addEventListener('click', () => {
         cmsData.apps.splice(idx, 1);
         cmsData.apps.forEach((a, i) => { a.number = String(i + 1).padStart(2, '0'); });
-        saveDraftLocally();
-        renderAppsList();
-        closeModal();
-        showToast('تم حذف التطبيق');
+        saveDraftLocally(); renderAppsList(); closeModal(); showToast('تم حذف التطبيق');
       });
     }
 
@@ -1253,10 +1321,10 @@
         <div class="nova-subcard rounded-2xl p-4 space-y-2.5">
           <div class="flex items-start justify-between gap-3">
             <div class="flex-1 space-y-2">
-              <input type="text" data-faq-q="${idx}" value="${(item.q || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold" placeholder="السؤال" />
-              <textarea data-faq-a="${idx}" rows="2" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm" placeholder="الإجابة">${item.a || ''}</textarea>
+              <input type="text" data-faq-q="${idx}" value="${(item.q || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold" />
+              <textarea data-faq-a="${idx}" rows="2" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">${item.a || ''}</textarea>
             </div>
-            <button type="button" data-faq-del="${idx}" class="btn-nova-ghost p-2 rounded-xl text-rose-500 hover:bg-rose-500/10 shrink-0" aria-label="حذف السؤال">
+            <button type="button" data-faq-del="${idx}" class="btn-nova-ghost p-2 rounded-xl text-rose-500 shrink-0" aria-label="حذف">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1265,23 +1333,9 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    function downloadJsonFile() {
-      const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'data.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('تم تحميل ملف data.json بنجاح');
-    }
-
     function utf8ToBase64(str) {
       const bytes = new TextEncoder().encode(str);
-      let binary = '';
-      bytes.forEach(b => { binary += String.fromCharCode(b); });
+      let binary = ''; bytes.forEach(b => { binary += String.fromCharCode(b); });
       return btoa(binary);
     }
 
@@ -1293,8 +1347,7 @@
 
     function setGhStatus(msg, isError) {
       const box = document.getElementById('gh-status-box');
-      box.textContent = msg;
-      box.classList.remove('hidden');
+      box.textContent = msg; box.classList.remove('hidden');
       box.className = isError
         ? 'rounded-2xl p-3.5 text-xs font-bold bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-500/25'
         : 'rounded-2xl p-3.5 text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25';
@@ -1332,11 +1385,7 @@
       const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const path = document.getElementById('gh-path').value.trim() || 'data.json';
       const token = document.getElementById('gh-token').value.trim();
-
-      if (!owner || !repo) {
-        setGhStatus('يرجى إدخال اسم حساب GitHub واسم المستودع أولاً.', true);
-        return;
-      }
+      if (!owner || !repo) { setGhStatus('يرجى إدخال اسم الحساب والمستودع أولاً.', true); return; }
 
       setGhStatus('جاري جلب data.json من GitHub...', false);
       try {
@@ -1348,14 +1397,8 @@
         const decoded = JSON.parse(base64ToUtf8(json.content));
         if (decoded && decoded.site && Array.isArray(decoded.apps)) {
           cmsData = mergeWithDefaults(decoded);
-          saveDraftLocally();
-          populateGeneralFields();
-          renderSectionsEditor();
-          renderAppsList();
-          renderFaqList();
+          saveDraftLocally(); populateGeneralFields(); renderSectionsEditor(); renderAppsList(); renderFaqList();
           setGhStatus('تم جلب البيانات بنجاح من مستودع GitHub!', false);
-        } else {
-          setGhStatus('الملف موجود لكن صيغته غير مطابقة لبنية data.json.', true);
         }
       } catch (err) {
         setGhStatus('تعذّر جلب الملف من GitHub (' + err.message + ').', true);
@@ -1369,63 +1412,30 @@
       const branch = document.getElementById('gh-branch').value.trim() || 'main';
       const path = document.getElementById('gh-path').value.trim() || 'data.json';
       const token = document.getElementById('gh-token').value.trim();
-
-      if (!owner || !repo || !token) {
-        setGhStatus('يرجى إدخال اسم الحساب والمستودع والـ Personal Access Token للنشر المباشر.', true);
-        return;
-      }
+      if (!owner || !repo || !token) { setGhStatus('يرجى إدخال اسم الحساب والمستودع والـ Token للنشر المباشر.', true); return; }
 
       setGhStatus('جاري رفع التعديلات إلى GitHub...', false);
       try {
         const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-        const headers = {
-          'Accept': 'application/vnd.github+json',
-          'Authorization': `Bearer ${token}`,
-          'Content-Type': 'application/json'
-        };
-
-        let sha = undefined;
+        const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
+        let sha;
         const getRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
-        if (getRes.ok) {
-          const existing = await getRes.json();
-          sha = existing.sha;
-        }
+        if (getRes.ok) sha = (await getRes.json()).sha;
 
-        const body = {
-          message: 'Update data.json via Hamza Dev Studio Admin v2',
-          content: utf8ToBase64(JSON.stringify(cmsData, null, 2)),
-          branch: branch
-        };
+        const body = { message: 'Update data.json via Admin Panel', content: utf8ToBase64(JSON.stringify(cmsData, null, 2)), branch };
         if (sha) body.sha = sha;
-
         const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(body) });
-        if (!putRes.ok) {
-          const errData = await putRes.json().catch(() => ({}));
-          throw new Error(errData.message || ('HTTP ' + putRes.status));
-        }
-
+        if (!putRes.ok) throw new Error((await putRes.json().catch(() => ({}))).message || ('HTTP ' + putRes.status));
         setGhStatus('تم نشر التعديلات بنجاح! ستظهر على موقعك خلال دقيقة.', false);
         showToast('تم النشر على GitHub بنجاح');
       } catch (err) {
-        setGhStatus('فشل النشر إلى GitHub: ' + err.message, true);
+        setGhStatus('فشل النشر: ' + err.message, true);
       }
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadDraftLocally();
-      loadGhConfig();
-      populateGeneralFields();
-      renderSectionsEditor();
-      renderAppsList();
-      renderFaqList();
-      updateJsonPreview();
-
-      try {
-        if (localStorage.getItem('hamzadev_nova_theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
-
+      loadDraftLocally(); loadGhConfig(); populateGeneralFields(); renderSectionsEditor(); renderAppsList(); renderFaqList();
+      try { if (localStorage.getItem('hamzadev_nova_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
       if (window.lucide) window.lucide.createIcons();
 
       document.getElementById('theme-toggle').addEventListener('click', () => {
@@ -1434,65 +1444,60 @@
         if (window.lucide) window.lucide.createIcons();
       });
 
+      document.getElementById('open-analytics-btn').addEventListener('click', openAnalyticsDashboard);
+
+      // Global delegation for ALL inline color pickers & resets
+      document.addEventListener('input', (e) => {
+        const key = e.target.dataset && e.target.dataset.inlineColor;
+        if (!key) return;
+        cmsData.site.colors = cmsData.site.colors || {};
+        cmsData.site.colors[key] = e.target.value;
+        e.target.style.opacity = '1';
+        saveDraftLocally();
+      });
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-reset-color]');
+        if (!btn) return;
+        const key = btn.dataset.resetColor;
+        if (cmsData.site.colors) delete cmsData.site.colors[key];
+        saveDraftLocally();
+        syncInlineColorPickers();
+        showToast('تمت إعادة اللون للافتراضي');
+      });
+
       document.getElementById('admin-tabs').addEventListener('click', (e) => {
         const btn = e.target.closest('.tab-btn');
         if (!btn) return;
         const target = btn.dataset.tab;
         document.querySelectorAll('.tab-btn').forEach(b => {
           b.className = b.dataset.tab === target
-            ? 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-primary inline-flex items-center gap-2 shrink-0 transition-all'
-            : 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0 transition-all';
+            ? 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-primary inline-flex items-center gap-2 shrink-0'
+            : 'tab-btn px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold btn-nova-ghost inline-flex items-center gap-2 shrink-0';
         });
-        document.querySelectorAll('.tab-panel').forEach(p => {
-          p.classList.toggle('hidden', p.id !== 'tab-' + target);
-        });
-        updateJsonPreview();
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== 'tab-' + target));
       });
 
       document.getElementById('add-app-btn').addEventListener('click', () => openAppEditor(-1));
       document.getElementById('admin-apps-list').addEventListener('click', (e) => {
-        const editBtn = e.target.closest('[data-app-edit]');
-        if (editBtn) openAppEditor(Number(editBtn.dataset.appEdit));
-        const delBtn = e.target.closest('[data-app-delete]');
-        if (delBtn) confirmDeleteApp(Number(delBtn.dataset.appDelete));
+        const editBtn = e.target.closest('[data-app-edit]'); if (editBtn) openAppEditor(Number(editBtn.dataset.appEdit));
+        const delBtn = e.target.closest('[data-app-delete]'); if (delBtn) confirmDeleteApp(Number(delBtn.dataset.appDelete));
       });
 
       document.getElementById('upload-hero-image').addEventListener('change', async (e) => {
-        const f = e.target.files[0];
+        const f = e.target.files[0]; e.target.value = '';
         if (!f) return;
-        const url = await uploadImageToGitHub(f, 'hero');
-        document.getElementById('field-heroImage').value = url;
-        cmsData.site.heroImage = url;
-        saveDraftLocally();
-      });
-
-
-      document.getElementById('admin-colors-grid').addEventListener('input', (e) => {
-        const key = e.target.dataset.colorKey;
-        if (!key) return;
-        cmsData.site.colors = cmsData.site.colors || {};
-        cmsData.site.colors[key] = e.target.value;
-        saveDraftLocally();
-        renderColorsEditor();
-      });
-
-      document.getElementById('admin-colors-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-color-reset]');
-        if (!btn) return;
-        if (cmsData.site.colors) delete cmsData.site.colors[btn.dataset.colorReset];
-        saveDraftLocally();
-        renderColorsEditor();
-      });
-
-      document.getElementById('reset-all-colors-btn').addEventListener('click', () => {
-        cmsData.site.colors = {};
-        saveDraftLocally();
-        renderColorsEditor();
-        showToast('تمت إعادة جميع الألوان للوضع الزجاجي الافتراضي');
+        const url = await cropAndUploadToGitHub(f, 'hero', 1.333, 1080);
+        if (url) {
+          document.getElementById('field-heroImage').value = url;
+          cmsData.site.heroImage = url;
+          saveDraftLocally();
+        }
       });
 
       document.getElementById('save-general-btn').addEventListener('click', () => {
         cmsData.site = {
+          ...cmsData.site,
           studioName: document.getElementById('field-studioName').value.trim(),
           statusBadge: document.getElementById('field-statusBadge').value.trim(),
           heroTitle1: document.getElementById('field-heroTitle1').value.trim(),
@@ -1511,10 +1516,9 @@
           colors: { ...(cmsData.site.colors || {}) }
         };
         saveDraftLocally();
-        showToast('تم حفظ جميع نصوص الصفحة في المسودة');
+        showToast('تم حفظ جميع النصوص والألوان في المسودة');
       });
 
-      // Live bindings for Sections tab
       document.getElementById('tab-sections').addEventListener('input', (e) => {
         const el = e.target;
         if (el.dataset.metricVal !== undefined) cmsData.metrics[Number(el.dataset.metricVal)].value = el.value;
@@ -1522,76 +1526,31 @@
         if (el.dataset.instTitle !== undefined) cmsData.installSteps[Number(el.dataset.instTitle)].title = el.value;
         if (el.dataset.instDetail !== undefined) cmsData.installSteps[Number(el.dataset.instDetail)].detail = el.value;
         if (el.dataset.instPct !== undefined) cmsData.installSteps[Number(el.dataset.instPct)].pct = Math.max(10, Math.min(100, Number(el.value) || 80));
-        if (el.dataset.techName !== undefined) cmsData.techStack[Number(el.dataset.techName)].name = el.value;
         if (el.dataset.secKey !== undefined) cmsData.securityPillars[el.dataset.secKey] = el.value;
         saveDraftLocally();
       });
 
-
-
       document.getElementById('add-faq-btn').addEventListener('click', () => {
         cmsData.faq.push({ q: 'سؤال جديد', a: 'اكتب الإجابة هنا...' });
-        saveDraftLocally();
-        renderFaqList();
-        showToast('تمت إضافة سؤال جديد');
+        saveDraftLocally(); renderFaqList(); showToast('تمت إضافة سؤال جديد');
       });
 
       document.getElementById('admin-faq-list').addEventListener('input', (e) => {
-        if (e.target.dataset.faqQ !== undefined) {
-          cmsData.faq[Number(e.target.dataset.faqQ)].q = e.target.value;
-          saveDraftLocally();
-        }
-        if (e.target.dataset.faqA !== undefined) {
-          cmsData.faq[Number(e.target.dataset.faqA)].a = e.target.value;
-          saveDraftLocally();
-        }
+        if (e.target.dataset.faqQ !== undefined) { cmsData.faq[Number(e.target.dataset.faqQ)].q = e.target.value; saveDraftLocally(); }
+        if (e.target.dataset.faqA !== undefined) { cmsData.faq[Number(e.target.dataset.faqA)].a = e.target.value; saveDraftLocally(); }
       });
 
       document.getElementById('admin-faq-list').addEventListener('click', (e) => {
         const delBtn = e.target.closest('[data-faq-del]');
         if (!delBtn) return;
         cmsData.faq.splice(Number(delBtn.dataset.faqDel), 1);
-        saveDraftLocally();
-        renderFaqList();
-        showToast('تم حذف السؤال');
-      });
-
-      document.getElementById('quick-download-btn').addEventListener('click', downloadJsonFile);
-      document.getElementById('export-json-btn').addEventListener('click', downloadJsonFile);
-      document.getElementById('copy-json-btn').addEventListener('click', () => {
-        copyText(JSON.stringify(cmsData, null, 2), 'تم نسخ محتوى data.json');
-      });
-
-      document.getElementById('import-json-input').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(reader.result);
-            if (!parsed.site || !Array.isArray(parsed.apps)) throw new Error('صيغة غير صالحة');
-            cmsData = mergeWithDefaults(parsed);
-            saveDraftLocally();
-            populateGeneralFields();
-            renderSectionsEditor();
-            renderAppsList();
-            renderFaqList();
-            showToast('تم استيراد data.json بنجاح');
-          } catch (err) {
-            showToast('الملف المختار غير صالح');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
+        saveDraftLocally(); renderFaqList(); showToast('تم حذف السؤال');
       });
 
       document.getElementById('gh-publish-btn').addEventListener('click', publishToGitHub);
       document.getElementById('gh-load-btn').addEventListener('click', loadFromGitHub);
-
       document.getElementById('modal-close-btn').addEventListener('click', closeModal);
-      document.getElementById('admin-modal').addEventListener('click', (e) => {
-        if (e.target.id === 'admin-modal') closeModal();
-      });
+      document.getElementById('admin-modal').addEventListener('click', (e) => { if (e.target.id === 'admin-modal') closeModal(); });
     });
   </script>
 </body>
