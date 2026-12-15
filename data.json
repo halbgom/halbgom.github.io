@@ -2,26 +2,23 @@
   "site": {
     "studioName": "Hamza Dev Studio",
     "statusBadge": "متاح للتحميل المباشر بدون إعلانات",
-    "heroTitle1": "Meet Me",
-    "heroTitle2": "Hamza Alsardi",
-    "primaryBtnText": "تصفح التطبيقات",
-    "secondaryBtnText": "طريقة التثبيت",
+    "heroTitle1": "حمزة السردي",
+    "heroTitle2": "",
     "heroTagline": "تطوير تطبيقات أندرويد حديثة • واجهات رائعة وتجربة استخدام نظيفة",
     "heroSubtitle": "حمّل أحدث نسخ من تطبيقاتنا مباشرة بصيغة APK بضغطة زر واحدة، بدون صفحات انتظار أو إعلانات، ريثما تتوفر رسمياً على متجر Google Play.",
-    "heroImage": "./images/hero-1797365035738.jpg",
+    "primaryBtnText": "تصفح التطبيقات",
+    "secondaryBtnText": "طريقة التثبيت",
+    "heroImage": "./images/hero-1797369774907.jpg",
     "studioQuote": "«جودة التطبيق لا تقتصر على مظهره الجميل فحسب، بل في خفّته وسهولة وصوله للمستخدم بأمان.»",
     "footerHeading": "",
     "footerDescription": "",
     "footerLocation": "الأردن •",
     "contactBtnText": "تواصل مع المطور",
-    "contactUrl": "https://github.com/halbgom"
+    "contactUrl": "https://github.com/halbgom",
+    "analyticsDbUrl": "",
+    "colors": {}
   },
   "metrics": [
-    {
-      "value": "API 26+",
-      "label": "أندرويد 8.0 فأحدث",
-      "icon": "smartphone"
-    },
     {
       "value": "Release",
       "label": "نسخ رسمية موقّعة",
@@ -62,53 +59,6 @@
       "title": "الضغط على تثبيت ثم فتح",
       "detail": "التحديثات القادمة تثبّت فوق التطبيق مباشرة",
       "pct": 95
-    }
-  ],
-  "techStack": [
-    {
-      "name": "Kotlin",
-      "icon": "code-2",
-      "color": "text-indigo-500"
-    },
-    {
-      "name": "Compose",
-      "icon": "layers",
-      "color": "text-sky-500"
-    },
-    {
-      "name": "Liquid UI",
-      "icon": "sparkles",
-      "color": "text-cyan-500"
-    },
-    {
-      "name": "Room DB",
-      "icon": "database",
-      "color": "text-blue-500"
-    },
-    {
-      "name": "ExoPlayer",
-      "icon": "play-circle",
-      "color": "text-indigo-400"
-    },
-    {
-      "name": "Firebase",
-      "icon": "flame",
-      "color": "text-amber-500"
-    },
-    {
-      "name": "R8 Shrink",
-      "icon": "shield",
-      "color": "text-emerald-500"
-    },
-    {
-      "name": "GitHub",
-      "icon": "git-branch",
-      "color": "text-slate-700 dark:text-slate-200"
-    },
-    {
-      "name": "Android",
-      "icon": "smartphone",
-      "color": "text-teal-500"
     }
   ],
   "securityPillars": {
