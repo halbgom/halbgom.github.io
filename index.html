@@ -749,7 +749,7 @@
       try {
         const res = await fetch(`${dbUrl}/hamzadev_stats/${pathSegment}.json`);
         const current = res.ok ? (await res.json()) : 0;
-        const nextVal = (typeof current === 'number' ? current : 0) + delta;
+        const nextVal = Math.max(0, (typeof current === 'number' ? current : 0) + delta);
         await fetch(`${dbUrl}/hamzadev_stats/${pathSegment}.json`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
@@ -776,14 +776,23 @@
       bumpRemoteCounter(`downloads/${appId}`, 1);
     }
 
-    function recordAppRating(appId, stars) {
+    function recordAppRating(appId, stars, prevStars = 0) {
       const st = getLocalStats();
       if (!st.ratings[appId]) st.ratings[appId] = { sum: 0, count: 0 };
-      st.ratings[appId].sum += stars;
-      st.ratings[appId].count += 1;
-      saveLocalStats(st);
-      bumpRemoteCounter(`ratings/${appId}/sum`, stars);
-      bumpRemoteCounter(`ratings/${appId}/count`, 1);
+      if (prevStars > 0) {
+        const delta = stars - prevStars;
+        if (delta === 0) return;
+        st.ratings[appId].sum = Math.max(0, (st.ratings[appId].sum || 0) + delta);
+        if (!st.ratings[appId].count) st.ratings[appId].count = 1;
+        saveLocalStats(st);
+        bumpRemoteCounter(`ratings/${appId}/sum`, delta);
+      } else {
+        st.ratings[appId].sum += stars;
+        st.ratings[appId].count += 1;
+        saveLocalStats(st);
+        bumpRemoteCounter(`ratings/${appId}/sum`, stars);
+        bumpRemoteCounter(`ratings/${appId}/count`, 1);
+      }
     }
 
     // --- UTILITIES ---
@@ -867,7 +876,7 @@
             </svg>
           </button>
         `).join('');
-        feedback.textContent = selected ? `شكراً لتقييمك (${selected} من 5 نجوم)!` : 'اختر عدد النجوم من 1 إلى 5';
+        feedback.textContent = selected ? `تقييمك الحالي: ${selected} من 5 نجوم — يمكنك تعديله بالضغط على نجمة أخرى` : 'اختر عدد النجوم من 1 إلى 5';
       }
       drawStars(alreadyRated);
 
@@ -876,12 +885,17 @@
         if (!btn) return;
         const stars = Number(btn.dataset.star);
         if (!alreadyRated) {
-          recordAppRating(app.id, stars);
+          recordAppRating(app.id, stars, 0);
           try { localStorage.setItem('hamzadev_rated_' + app.id, String(stars)); } catch (err) {}
           alreadyRated = stars;
           showToast(`شكراً لتقييمك بـ ${stars} نجوم!`);
+        } else if (stars !== alreadyRated) {
+          recordAppRating(app.id, stars, alreadyRated);
+          try { localStorage.setItem('hamzadev_rated_' + app.id, String(stars)); } catch (err) {}
+          alreadyRated = stars;
+          showToast(`تم تعديل تقييمك إلى ${stars} نجوم!`);
         } else {
-          showToast('سبق وقمت بتقييم هذا التطبيق، شكراً لك!');
+          showToast(`تقييمك الحالي هو ${stars} نجوم`);
         }
         drawStars(alreadyRated);
       };
