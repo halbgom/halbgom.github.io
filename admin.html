@@ -409,6 +409,18 @@
           </div>
         </div>
 
+        <!-- Per-Text Color Controls -->
+        <div class="nova-subcard rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-200">ألوان النصوص (تحكم فردي لكل نص في المعرض)</span>
+              <span class="block text-[11px] text-slate-500 dark:text-slate-400">اختر لوناً مخصصاً لأي نص أو اضغط «افتراضي» لإعادته للون الزجاجي الأصلي</span>
+            </div>
+            <button type="button" id="reset-all-colors-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-[11px] font-bold">إعادة كل الألوان للافتراضي</button>
+          </div>
+          <div id="admin-colors-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
         <div class="flex justify-end pt-2">
           <button type="button" id="save-general-btn" class="btn-nova-primary px-5 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2 transition-all">
             <i data-lucide="save" class="w-4 h-4"></i>
@@ -432,23 +444,10 @@
         <div id="admin-install-list" class="space-y-3"></div>
       </div>
 
-      <!-- Tech Stack & Security Pillars -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div class="nova-panel rounded-[26px] p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-extrabold text-slate-800 dark:text-white">التقنيات (Tech Stack)</h2>
-            <button type="button" id="add-tech-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-              <span>إضافة</span>
-            </button>
-          </div>
-          <div id="admin-tech-list" class="space-y-2"></div>
-        </div>
-
-        <div class="nova-panel rounded-[26px] p-5 space-y-3">
-          <h2 class="text-base font-extrabold text-slate-800 dark:text-white">معايير الأمان والجودة (4 نقاط)</h2>
-          <div class="space-y-2.5" id="admin-security-list"></div>
-        </div>
+      <!-- Security Pillars -->
+      <div class="nova-panel rounded-[26px] p-5 sm:p-6 space-y-3">
+        <h2 class="text-base font-extrabold text-slate-800 dark:text-white">معايير الأمان والجودة (4 نقاط)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="admin-security-list"></div>
       </div>
     </section>
 
@@ -584,7 +583,8 @@
         footerDescription: 'نرحب بآرائك ومقترحاتك لتحسين تطبيقات Hamza Dev Studio وتقديم تجربة استخدام أفضل دائماً.',
         footerLocation: 'الأردن • تطوير تطبيقات أندرويد',
         contactBtnText: 'تواصل مع المطور',
-        contactUrl: 'https://github.com/halbgom'
+        contactUrl: 'https://github.com/halbgom',
+        colors: {}
       },
       metrics: [
         { value: 'API 26+', label: 'أندرويد 8.0 فأحدث', icon: 'smartphone' },
@@ -708,7 +708,7 @@
 
     function mergeWithDefaults(incoming) {
       return {
-        site: { ...DEFAULT_DATA.site, ...(incoming.site || {}) },
+        site: { ...DEFAULT_DATA.site, ...(incoming.site || {}), colors: { ...(incoming.site && incoming.site.colors ? incoming.site.colors : {}) } },
         metrics: Array.isArray(incoming.metrics) && incoming.metrics.length ? incoming.metrics : JSON.parse(JSON.stringify(DEFAULT_DATA.metrics)),
         installSteps: Array.isArray(incoming.installSteps) && incoming.installSteps.length ? incoming.installSteps : JSON.parse(JSON.stringify(DEFAULT_DATA.installSteps)),
         techStack: Array.isArray(incoming.techStack) && incoming.techStack.length ? incoming.techStack : JSON.parse(JSON.stringify(DEFAULT_DATA.techStack)),
@@ -863,6 +863,44 @@
       }
     }
 
+
+    const COLOR_FIELDS = [
+      { key: 'studioName', label: 'اسم الاستوديو' },
+      { key: 'statusBadge', label: 'شارة الحالة العلوية' },
+      { key: 'heroTitle', label: 'العنوان البارز (HAMZA DEV)' },
+      { key: 'heroTagline', label: 'العنوان الفرعي للهيرو' },
+      { key: 'heroSubtitle', label: 'وصف الهيرو' },
+      { key: 'metrics', label: 'نصوص الإحصائيات' },
+      { key: 'studioQuote', label: 'اقتباس الاستوديو' },
+      { key: 'appTitle', label: 'عناوين التطبيقات' },
+      { key: 'appDesc', label: 'وصف التطبيقات' },
+      { key: 'install', label: 'نصوص خطوات التثبيت' },
+      { key: 'security', label: 'نصوص معايير الأمان' },
+      { key: 'faq', label: 'نصوص الأسئلة الشائعة' },
+      { key: 'footer', label: 'نصوص الفوتر' }
+    ];
+
+    function renderColorsEditor() {
+      const grid = document.getElementById('admin-colors-grid');
+      if (!grid) return;
+      const colors = cmsData.site.colors || {};
+      grid.innerHTML = COLOR_FIELDS.map(f => {
+        const val = colors[f.key] || '';
+        return `
+          <div class="nova-subcard rounded-xl p-2.5 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="block text-[11px] font-bold text-slate-700 dark:text-slate-200 truncate">${f.label}</span>
+              <span class="block text-[10px] font-mono text-slate-400" dir="ltr">${val || 'افتراضي'}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="color" data-color-key="${f.key}" value="${val || '#181a1f'}" class="w-7 h-7 rounded-lg cursor-pointer border-0 bg-transparent" />
+              ${val ? `<button type="button" data-color-reset="${f.key}" class="text-[10px] font-bold text-rose-500 px-1.5 py-0.5 rounded-md hover:bg-rose-500/10" title="افتراضي">×</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function populateGeneralFields() {
       const s = cmsData.site;
       document.getElementById('field-studioName').value = s.studioName || '';
@@ -880,6 +918,7 @@
       document.getElementById('field-footerLocation').value = s.footerLocation || '';
       document.getElementById('field-contactBtnText').value = s.contactBtnText || '';
       document.getElementById('field-contactUrl').value = s.contactUrl || '';
+      renderColorsEditor();
     }
 
     function renderSectionsEditor() {
@@ -907,15 +946,7 @@
         </div>
       `).join('');
 
-      // Tech Stack
-      document.getElementById('admin-tech-list').innerHTML = cmsData.techStack.map((t, idx) => `
-        <div class="flex items-center gap-2">
-          <input type="text" data-tech-name="${idx}" value="${(t.name || '').replace(/"/g, '&quot;')}" class="nova-input flex-1 px-3 py-1.5 rounded-xl text-xs font-bold" />
-          <button type="button" data-tech-del="${idx}" class="btn-nova-ghost p-2 rounded-xl text-rose-500" aria-label="حذف">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      `).join('');
+
 
       // Security Pillars
       const sp = cmsData.securityPillars;
@@ -1435,6 +1466,31 @@
         saveDraftLocally();
       });
 
+
+      document.getElementById('admin-colors-grid').addEventListener('input', (e) => {
+        const key = e.target.dataset.colorKey;
+        if (!key) return;
+        cmsData.site.colors = cmsData.site.colors || {};
+        cmsData.site.colors[key] = e.target.value;
+        saveDraftLocally();
+        renderColorsEditor();
+      });
+
+      document.getElementById('admin-colors-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-color-reset]');
+        if (!btn) return;
+        if (cmsData.site.colors) delete cmsData.site.colors[btn.dataset.colorReset];
+        saveDraftLocally();
+        renderColorsEditor();
+      });
+
+      document.getElementById('reset-all-colors-btn').addEventListener('click', () => {
+        cmsData.site.colors = {};
+        saveDraftLocally();
+        renderColorsEditor();
+        showToast('تمت إعادة جميع الألوان للوضع الزجاجي الافتراضي');
+      });
+
       document.getElementById('save-general-btn').addEventListener('click', () => {
         cmsData.site = {
           studioName: document.getElementById('field-studioName').value.trim(),
@@ -1451,7 +1507,8 @@
           footerDescription: document.getElementById('field-footerDescription').value.trim(),
           footerLocation: document.getElementById('field-footerLocation').value.trim(),
           contactBtnText: document.getElementById('field-contactBtnText').value.trim(),
-          contactUrl: document.getElementById('field-contactUrl').value.trim()
+          contactUrl: document.getElementById('field-contactUrl').value.trim(),
+          colors: { ...(cmsData.site.colors || {}) }
         };
         saveDraftLocally();
         showToast('تم حفظ جميع نصوص الصفحة في المسودة');
@@ -1470,19 +1527,7 @@
         saveDraftLocally();
       });
 
-      document.getElementById('add-tech-btn').addEventListener('click', () => {
-        cmsData.techStack.push({ name: 'تقنية جديدة', icon: 'sparkles', color: 'text-indigo-500' });
-        saveDraftLocally();
-        renderSectionsEditor();
-      });
 
-      document.getElementById('admin-tech-list').addEventListener('click', (e) => {
-        const del = e.target.closest('[data-tech-del]');
-        if (!del) return;
-        cmsData.techStack.splice(Number(del.dataset.techDel), 1);
-        saveDraftLocally();
-        renderSectionsEditor();
-      });
 
       document.getElementById('add-faq-btn').addEventListener('click', () => {
         cmsData.faq.push({ q: 'سؤال جديد', a: 'اكتب الإجابة هنا...' });
