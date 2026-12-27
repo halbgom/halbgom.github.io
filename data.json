@@ -137,7 +137,9 @@
     },
     {
       "screenshots": [
-        "./images/app-1798394991511-shot-1798396560615.jpg"
+        "./images/app-1798394991511-shot-1798403373484.jpg",
+        "./images/app-1798394991511-shot-1798403380552.jpg",
+        "./images/app-1798394991511-shot-1798403386572.jpg"
       ],
       "id": "app-1798394991511",
       "number": "02",
@@ -151,7 +153,7 @@
       "buildType": "نسخة رسمية موقّعة",
       "icon": "./images/app-1798394991511-icon-1798403109847.jpg",
       "banner": "",
-      "downloadUrl": "https://github.com/halbgom/Silver-Apk-Extractor/releases/download/SilverAPKExtractor-v1.0.0/Silver_APK_Extractor_v1.0.0.apk",
+      "downloadUrl": "https://github.com/halbgom/Silver-Apk-Extractor/releases/download/SilverAPKExtractor-v1.0.0/Silver_APK_Extractor_v1.0.0.1.apk",
       "isPlaceholderUrl": false,
       "description": "تطبيق خفيف، سريع، وعالي الأناقة يتيح للمستخدم استخراج نسخة احتياطية (APK) من أي تطبيق مثبّت على هاتفه بلمسة واحدة، لحفظها على الجهاز أو مشاركتها مباشرة مع أجهزة أخرى",
       "features": [
