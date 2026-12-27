@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
   <title>لوحة التحكم الشاملة | Hamza Dev Studio CMS</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -126,6 +127,9 @@
       background: transparent;
       flex-shrink: 0;
     }
+    .drag-handle { touch-action: none; cursor: grab; user-select: none; }
+    .drag-handle:active { cursor: grabbing; }
+    .app-row-dragging { opacity: 0.72; transform: scale(1.015); box-shadow: 0 18px 36px -12px rgba(0,0,0,0.3); border-color: rgba(100,116,139,0.7) !important; z-index: 20; position: relative; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -193,21 +197,47 @@
           </button>
         </div>
 
-        <!-- Inline Color Pickers for App Cards -->
-        <div class="nova-subcard rounded-2xl p-3 flex flex-wrap items-center gap-4 text-xs">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-700 dark:text-slate-200">لون عناوين التطبيقات:</span>
-            <input type="color" data-inline-color="appTitle" class="color-chip" />
-            <button type="button" data-reset-color="appTitle" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
+        <!-- Inline Color Pickers + Search Bar Toggle -->
+        <div class="nova-subcard rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-700 dark:text-slate-200">لون عناوين التطبيقات:</span>
+              <input type="color" data-inline-color="appTitle" class="color-chip" />
+              <button type="button" data-reset-color="appTitle" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-700 dark:text-slate-200">لون وصف التطبيقات:</span>
+              <input type="color" data-inline-color="appDesc" class="color-chip" />
+              <button type="button" data-reset-color="appDesc" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
+            </div>
           </div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-700 dark:text-slate-200">لون وصف التطبيقات:</span>
-            <input type="color" data-inline-color="appDesc" class="color-chip" />
-            <button type="button" data-reset-color="appDesc" class="text-[11px] font-bold text-rose-500 px-1.5">افتراضي</button>
-          </div>
+          <label class="inline-flex items-center gap-2 font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="toggle-search-bar" class="w-4 h-4 rounded accent-zinc-800 dark:accent-white" />
+            <span>إظهار شريط البحث الفوري في المعرض</span>
+          </label>
         </div>
 
-        <div id="admin-apps-list" class="space-y-4"></div>
+        <!-- Dynamic Categories Manager -->
+        <div class="nova-subcard rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-white">تصنيفات التطبيقات (تعديل الأسماء أو إضافة تصنيف)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">تظهر هذه التصنيفات تلقائياً كأزرار فلترة في المعرض وفي قائمة اختيار تصنيف كل تطبيق</p>
+            </div>
+            <button type="button" id="add-category-btn" class="btn-nova-ghost px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1">
+              <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+              <span>إضافة تصنيف</span>
+            </button>
+          </div>
+          <div id="admin-categories-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+          <i data-lucide="grip-vertical" class="w-3.5 h-3.5"></i>
+          <span>اسحب أي تطبيق من المقبض (⋮⋮) أو استخدم أسهم الأعلى والأسفل لتغيير ترتيبه في المعرض.</span>
+        </p>
+
+        <div id="admin-apps-list" class="space-y-3.5"></div>
       </div>
     </section>
 
@@ -453,10 +483,20 @@
           </div>
         </div>
 
-        <div class="space-y-1">
+        <div class="space-y-2">
           <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">GitHub Personal Access Token</label>
-          <input type="password" id="gh-token" placeholder="ghp_... أو github_pat_..." dir="ltr" class="nova-input w-full px-3.5 py-2 rounded-xl text-sm font-mono" />
-          <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ محلياً في متصفحك فقط ولا يُرفع أبداً داخل المستودع.</p>
+          <div class="flex items-center gap-2">
+            <input type="password" id="gh-token" autocomplete="off" spellcheck="false" placeholder="ghp_... أو github_pat_..." dir="ltr" class="nova-input flex-1 px-3.5 py-2 rounded-xl text-sm font-mono" />
+            <button type="button" id="toggle-token-vis" class="btn-nova-ghost px-3 py-2 rounded-xl text-xs font-bold" aria-label="إظهار أو إخفاء التوكن">
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="gh-clear-token-btn" class="btn-nova-ghost px-3 py-2 rounded-xl text-xs font-bold text-rose-500" title="مسح التوكن فوراً">مسح</button>
+          </div>
+          <label class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+            <input type="checkbox" id="gh-session-only" class="w-3.5 h-3.5 rounded accent-zinc-800 dark:accent-white" />
+            <span>حفظ التوكن لهذه الجلسة فقط (يُمسح تلقائياً عند إغلاق المتصفح — أكثر أماناً)</span>
+          </label>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">يُحفظ في متصفحك فقط ولا يُرفع أبداً داخل المستودع.</p>
         </div>
 
         <div id="gh-status-box" class="hidden rounded-2xl p-3.5 text-xs font-bold"></div>
@@ -469,6 +509,10 @@
           <button type="button" id="gh-load-btn" class="btn-nova-ghost px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
             <i data-lucide="refresh-cw" class="w-4 h-4"></i>
             <span>جلب البيانات الحالية من GitHub</span>
+          </button>
+          <button type="button" id="gh-backup-btn" class="btn-nova-ghost px-4 py-2.5 rounded-full text-xs font-bold inline-flex items-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>نسخة احتياطية</span>
           </button>
         </div>
       </div>
@@ -545,6 +589,33 @@
   </div>
 
   <script>
+    // --- SECURITY SANITIZATION HELPERS ---
+    function escHtml(v) {
+      return String(v ?? '').replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+    function safeUrl(u) {
+      const s = String(u ?? '').trim();
+      if (!s) return '#';
+      if (/^(https?:\/\/|mailto:|tel:|#)/i.test(s)) return s;
+      return '#';
+    }
+    function safeMediaUrl(u) {
+      const s = String(u ?? '').trim();
+      if (!s) return '';
+      if (/^(https?:\/\/|data:image\/(png|jpeg|jpg|webp|gif);base64,|blob:|\.?\/?images\/)/i.test(s)) return s;
+      return '';
+    }
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'islamic', label: 'تطبيقات إسلامية' },
+      { id: 'tools', label: 'أدوات' },
+      { id: 'productivity', label: 'إنتاجية' },
+      { id: 'education', label: 'تعليم' },
+      { id: 'games', label: 'ألعاب' },
+      { id: 'upcoming', label: 'قريباً' }
+    ];
     const DEFAULT_DATA = {
       site: {
         studioName: 'Hamza Dev Studio',
@@ -563,8 +634,10 @@
         contactBtnText: 'تواصل مع المطور',
         contactUrl: 'https://github.com/halbgom',
         analyticsDbUrl: '',
+        showSearchBar: true,
         colors: {}
       },
+      categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
       metrics: [
         { value: 'نسخ رسمية', label: 'موقّعة وآمنة' },
         { value: 'مباشر', label: 'عبر GitHub Releases' },
@@ -627,6 +700,7 @@
         : [];
       return {
         site: { ...DEFAULT_DATA.site, ...(incoming.site || {}), colors: { ...(incoming.site && incoming.site.colors ? incoming.site.colors : {}) } },
+        categories: Array.isArray(incoming.categories) && incoming.categories.length ? incoming.categories : DEFAULT_CATEGORIES.map(c => ({ ...c })),
         metrics: incMetrics.length === 3 ? incMetrics : JSON.parse(JSON.stringify(DEFAULT_DATA.metrics)),
         installSteps: Array.isArray(incoming.installSteps) && incoming.installSteps.length ? incoming.installSteps : JSON.parse(JSON.stringify(DEFAULT_DATA.installSteps)),
         securityPillars: { ...DEFAULT_DATA.securityPillars, ...(incoming.securityPillars || {}) },
@@ -900,6 +974,74 @@
       loadAnalyticsData();
     }
 
+    let __lastAnalyticsState = { stats: null, rawGhByApp: {} };
+
+    function parseGitHubRepoFromUrl(url) {
+      const m = String(url || '').match(/^https?:\/\/github\.com\/([^\/]+)\/([^\/]+)\//i);
+      return m ? `${m[1]}/${m[2]}` : null;
+    }
+
+    async function persistAnalyticsStats(stats) {
+      try {
+        localStorage.setItem('hamzadev_local_stats', JSON.stringify(stats));
+      } catch (e) {}
+      const dbUrl = (cmsData.site.analyticsDbUrl || '').trim().replace(/\/+$/, '');
+      if (dbUrl && dbUrl.startsWith('https://')) {
+        try {
+          await fetch(`${dbUrl}/hamzadev_stats/downloads.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(stats.downloads || {})
+          });
+          await fetch(`${dbUrl}/hamzadev_stats/downloadOffsets.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(stats.downloadOffsets || {})
+          });
+        } catch (e) {}
+      }
+    }
+
+    async function adjustAppDownloads(appId, mode) {
+      const st = __lastAnalyticsState.stats;
+      if (!st) return;
+      st.downloads = st.downloads || {};
+      st.downloadOffsets = st.downloadOffsets || {};
+      const rawGh = __lastAnalyticsState.rawGhByApp[appId] || 0;
+      const curClicks = Number(st.downloads[appId]) || 0;
+      const curOffset = Number(st.downloadOffsets[appId]) || 0;
+      const curDisplayed = Math.max(0, Math.max(rawGh, curClicks) + curOffset);
+
+      if (mode === 'minus1') {
+        if (curDisplayed <= 0) {
+          showToast('العدد يساوي 0 بالفعل');
+          return;
+        }
+        if (curClicks > 0) st.downloads[appId] = curClicks - 1;
+        if (rawGh >= curClicks) {
+          st.downloadOffsets[appId] = curOffset - 1;
+        }
+        await persistAnalyticsStats(st);
+        showToast('تم حذف تحميل واحد (-1)');
+        loadAnalyticsData();
+      } else if (mode === 'reset') {
+        st.downloads[appId] = 0;
+        st.downloadOffsets[appId] = -rawGh;
+        await persistAnalyticsStats(st);
+        showToast('تم تصفير عدد تحميلات التطبيق');
+        loadAnalyticsData();
+      } else if (mode === 'reset_all') {
+        cmsData.apps.forEach(a => {
+          const rGh = __lastAnalyticsState.rawGhByApp[a.id] || 0;
+          st.downloads[a.id] = 0;
+          st.downloadOffsets[a.id] = -rGh;
+        });
+        await persistAnalyticsStats(st);
+        showToast('تم تصفير جميع التحميلات بنجاح');
+        loadAnalyticsData();
+      }
+    }
+
     async function loadAnalyticsData() {
       const box = document.getElementById('analytics-content');
       if (!box) return;
@@ -908,27 +1050,34 @@
       const repo = document.getElementById('gh-repo').value.trim() || 'halbgom.github.io';
       const token = document.getElementById('gh-token').value.trim();
 
-      let ghReleases = [];
-      let totalGhDownloads = 0;
+      // 1. Collect ALL unique GitHub repos (main repo + every app's own release repo!)
+      const repoSet = new Set([`${owner}/${repo}`]);
+      cmsData.apps.forEach(a => {
+        const parsed = parseGitHubRepoFromUrl(a.downloadUrl);
+        if (parsed) repoSet.add(parsed);
+      });
 
-      // 1. Fetch REAL worldwide APK download counts straight from GitHub Releases API!
-      try {
-        const headers = { 'Accept': 'application/vnd.github+json' };
-        if (token) headers['Authorization'] = `Bearer ${token}`;
-        const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/releases`, { headers });
-        if (res.ok) {
-          ghReleases = await res.json();
-          ghReleases.forEach(r => {
-            (r.assets || []).forEach(a => { totalGhDownloads += (a.download_count || 0); });
-          });
-        }
-      } catch (e) {}
+      const headers = { 'Accept': 'application/vnd.github+json' };
+      if (token) headers['Authorization'] = `Bearer ${token}`;
 
-      // 2. Fetch Visits, Button Clicks, and 5-Star Ratings (Remote Firebase RTDB if set, else Local)
-      let stats = { visits: 0, downloads: {}, ratings: {} };
+      const releasesByRepo = {};
+      await Promise.all(Array.from(repoSet).map(async (fullRepo) => {
+        try {
+          const res = await fetch(`https://api.github.com/repos/${fullRepo}/releases`, { headers });
+          if (res.ok) releasesByRepo[fullRepo] = await res.json();
+        } catch (e) {}
+      }));
+
+      // 2. Fetch Visits, Clicks, Offsets & Ratings (Firebase RTDB if configured, else Local)
+      let stats = { visits: 0, downloads: {}, downloadOffsets: {}, ratings: {} };
       try {
         const local = JSON.parse(localStorage.getItem('hamzadev_local_stats') || '{}');
-        stats = { visits: local.visits || 0, downloads: local.downloads || {}, ratings: local.ratings || {} };
+        stats = {
+          visits: local.visits || 0,
+          downloads: local.downloads || {},
+          downloadOffsets: local.downloadOffsets || {},
+          ratings: local.ratings || {}
+        };
       } catch (e) {}
 
       const dbUrl = (cmsData.site.analyticsDbUrl || '').trim().replace(/\/+$/, '');
@@ -938,17 +1087,65 @@
           if (r.ok) {
             const remote = await r.json();
             if (remote) {
-              stats.visits = remote.visits || stats.visits;
+              stats.visits = remote.visits ?? stats.visits;
               stats.downloads = remote.downloads || stats.downloads;
+              stats.downloadOffsets = remote.downloadOffsets || stats.downloadOffsets;
               stats.ratings = remote.ratings || stats.ratings;
             }
           }
         } catch (e) {}
       }
 
-      const totalClicks = Object.values(stats.downloads || {}).reduce((acc, v) => acc + (Number(v) || 0), 0);
-      const effectiveDownloads = Math.max(totalGhDownloads, totalClicks);
-      const convRate = stats.visits > 0 ? Math.min(100, Math.round((effectiveDownloads / stats.visits) * 100)) : 0;
+      const rawGhByApp = {};
+      let totalDisplayedDownloads = 0;
+
+      const availableApps = cmsData.apps.filter(a => a.status === 'available');
+      const appRows = availableApps.map(app => {
+        const clicks = Number((stats.downloads || {})[app.id]) || 0;
+        const offset = Number((stats.downloadOffsets || {})[app.id]) || 0;
+        const appRepo = parseGitHubRepoFromUrl(app.downloadUrl) || `${owner}/${repo}`;
+        const rels = releasesByRepo[appRepo] || [];
+        let ghCount = 0;
+        rels.forEach(rel => {
+          (rel.assets || []).forEach(asset => {
+            if (app.downloadUrl && app.downloadUrl.includes(asset.name)) {
+              ghCount += (asset.download_count || 0);
+            }
+          });
+        });
+        rawGhByApp[app.id] = ghCount;
+        const netDownloads = Math.max(0, Math.max(ghCount, clicks) + offset);
+        totalDisplayedDownloads += netDownloads;
+
+        const rObj = (stats.ratings || {})[app.id] || { sum: 0, count: 0 };
+        const appAvg = rObj.count > 0 ? (rObj.sum / rObj.count).toFixed(1) : '—';
+        return `
+          <div class="nova-subcard rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="block font-extrabold text-sm text-slate-800 dark:text-white">${escHtml(app.name)} <span class="text-xs font-normal text-slate-400">(${escHtml(app.version)})</span></span>
+                <span class="block text-[11px] text-slate-500 dark:text-slate-400">التحميلات المحتسبة: <strong class="text-slate-800 dark:text-white">${netDownloads}</strong> • نقرات: <strong>${clicks}</strong> • GitHub: <strong>${ghCount}</strong></span>
+              </div>
+              <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 text-xs font-extrabold">
+                <span>★ ${appAvg}</span>
+                <span class="text-[10px] opacity-80">(${rObj.count})</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-200/60 dark:border-white/10">
+              <button type="button" data-dl-minus="${escHtml(app.id)}" class="btn-nova-ghost px-2.5 py-1 rounded-full text-[11px] font-bold inline-flex items-center gap-1">
+                <span>-1 تحميل</span>
+              </button>
+              <button type="button" data-dl-reset-ask="${escHtml(app.id)}" data-dl-reset-name="${escHtml(app.name)}" class="btn-nova-ghost px-2.5 py-1 rounded-full text-[11px] font-bold text-rose-500 inline-flex items-center gap-1">
+                <span>تصفير التحميلات</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      __lastAnalyticsState = { stats, rawGhByApp };
+
+      const convRate = stats.visits > 0 ? Math.min(100, Math.round((totalDisplayedDownloads / stats.visits) * 100)) : 0;
 
       let totalStarsSum = 0, totalStarsCount = 0;
       Object.values(stats.ratings || {}).forEach(r => {
@@ -957,33 +1154,6 @@
       });
       const avgStars = totalStarsCount > 0 ? (totalStarsSum / totalStarsCount).toFixed(1) : '—';
 
-      const appRows = cmsData.apps.filter(a => a.status === 'available').map(app => {
-        const clicks = Number((stats.downloads || {})[app.id]) || 0;
-        // Match GitHub Release assets containing app id or apk name
-        let ghCount = 0;
-        ghReleases.forEach(rel => {
-          (rel.assets || []).forEach(asset => {
-            if (app.downloadUrl && app.downloadUrl.includes(asset.name)) {
-              ghCount += (asset.download_count || 0);
-            }
-          });
-        });
-        const rObj = (stats.ratings || {})[app.id] || { sum: 0, count: 0 };
-        const appAvg = rObj.count > 0 ? (rObj.sum / rObj.count).toFixed(1) : '—';
-        return `
-          <div class="nova-subcard rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span class="block font-extrabold text-sm text-slate-800 dark:text-white">${app.name} <span class="text-xs font-normal text-slate-400">(${app.version})</span></span>
-              <span class="block text-[11px] text-slate-500 dark:text-slate-400">نقرات زر التحميل: <strong>${clicks}</strong> • تحميلات GitHub الفعلية: <strong>${ghCount}</strong></span>
-            </div>
-            <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300 text-xs font-extrabold">
-              <span>★ ${appAvg}</span>
-              <span class="text-[10px] opacity-80">(${rObj.count})</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-
       box.innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div class="nova-subcard rounded-2xl p-3.5 text-center">
@@ -991,8 +1161,8 @@
             <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${stats.visits}</span>
           </div>
           <div class="nova-subcard rounded-2xl p-3.5 text-center">
-            <span class="block text-[11px] font-bold text-slate-500">تحميلات GitHub</span>
-            <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${totalGhDownloads}</span>
+            <span class="block text-[11px] font-bold text-slate-500">إجمالي التحميلات</span>
+            <span class="font-display text-2xl font-black text-slate-800 dark:text-white">${totalDisplayedDownloads}</span>
           </div>
           <div class="nova-subcard rounded-2xl p-3.5 text-center">
             <span class="block text-[11px] font-bold text-slate-500">نسبة التحميل</span>
@@ -1004,11 +1174,55 @@
           </div>
         </div>
 
+        <div id="analytics-reset-confirm" class="hidden rounded-2xl p-3.5 bg-rose-500/12 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="analytics-reset-msg" class="font-bold text-rose-700 dark:text-rose-300"></span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="analytics-reset-cancel" class="btn-nova-ghost px-3 py-1 rounded-full font-bold">إلغاء</button>
+            <button type="button" id="analytics-reset-yes" class="px-3.5 py-1 rounded-full font-bold bg-rose-600 text-white">نعم، صفّر</button>
+          </div>
+        </div>
+
         <div class="space-y-2.5">
-          <h4 class="text-xs font-extrabold text-slate-600 dark:text-slate-300">تفصيل الإحصاءات لكل تطبيق:</h4>
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-extrabold text-slate-600 dark:text-slate-300">تفصيل الإحصاءات لكل تطبيق (${repoSet.size} مستودع):</h4>
+            ${availableApps.length ? '<button type="button" id="reset-all-downloads-btn" class="text-[11px] font-bold text-rose-500 hover:underline">تصفير الكل</button>' : ''}
+          </div>
           ${appRows || '<p class="text-xs text-slate-400">لا توجد تطبيقات متاحة للتحميل بعد.</p>'}
         </div>
       `;
+
+      let pendingResetTarget = null;
+      const confirmBar = document.getElementById('analytics-reset-confirm');
+      const confirmMsg = document.getElementById('analytics-reset-msg');
+
+      box.querySelectorAll('[data-dl-minus]').forEach(btn => {
+        btn.addEventListener('click', () => adjustAppDownloads(btn.dataset.dlMinus, 'minus1'));
+      });
+      box.querySelectorAll('[data-dl-reset-ask]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pendingResetTarget = { mode: 'reset', appId: btn.dataset.dlResetAsk };
+          confirmMsg.textContent = `هل أنت متأكد من تصفير تحميلات "${btn.dataset.dlResetName}"؟`;
+          confirmBar.classList.remove('hidden');
+        });
+      });
+      const resetAllBtn = document.getElementById('reset-all-downloads-btn');
+      if (resetAllBtn) {
+        resetAllBtn.addEventListener('click', () => {
+          pendingResetTarget = { mode: 'reset_all', appId: null };
+          confirmMsg.textContent = 'هل أنت متأكد من تصفير عدد التحميلات لجميع التطبيقات؟';
+          confirmBar.classList.remove('hidden');
+        });
+      }
+      const cancelBtn = document.getElementById('analytics-reset-cancel');
+      const yesBtn = document.getElementById('analytics-reset-yes');
+      if (cancelBtn) cancelBtn.addEventListener('click', () => { pendingResetTarget = null; confirmBar.classList.add('hidden'); });
+      if (yesBtn) yesBtn.addEventListener('click', () => {
+        if (!pendingResetTarget) return;
+        const t = pendingResetTarget;
+        pendingResetTarget = null;
+        confirmBar.classList.add('hidden');
+        adjustAppDownloads(t.appId, t.mode);
+      });
     }
 
     // --- SYNC INLINE COLOR PICKERS ---
@@ -1068,28 +1282,134 @@
       `;
     }
 
+    function renderCategoriesEditor() {
+      const box = document.getElementById('admin-categories-list');
+      if (!box) return;
+      if (!Array.isArray(cmsData.categories) || !cmsData.categories.length) {
+        cmsData.categories = DEFAULT_CATEGORIES.map(c => ({ ...c }));
+      }
+      box.innerHTML = cmsData.categories.map((cat, idx) => `
+        <div class="flex items-center gap-1.5 bg-white/55 dark:bg-zinc-900/45 border border-white/60 dark:border-white/10 rounded-xl px-2.5 py-1.5">
+          <input type="text" data-cat-label="${idx}" value="${escHtml(cat.label)}" placeholder="اسم التصنيف" class="bg-transparent flex-1 min-w-0 text-xs font-bold text-slate-800 dark:text-white focus:outline-none" />
+          ${cmsData.categories.length > 1 ? `<button type="button" data-cat-del="${idx}" class="p-1 rounded-lg text-rose-500 hover:bg-rose-500/10" aria-label="حذف التصنيف"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>` : ''}
+        </div>
+      `).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function moveAppPosition(fromIdx, toIdx) {
+      if (fromIdx === toIdx || toIdx < 0 || toIdx >= cmsData.apps.length) return;
+      const [moved] = cmsData.apps.splice(fromIdx, 1);
+      cmsData.apps.splice(toIdx, 0, moved);
+      cmsData.apps.forEach((a, i) => { a.number = String(i + 1).padStart(2, '0'); });
+      saveDraftLocally();
+      renderAppsList();
+    }
+
+    function bindAppDragReordering() {
+      const list = document.getElementById('admin-apps-list');
+      if (!list) return;
+      list.querySelectorAll('[data-drag-handle]').forEach(handle => {
+        handle.addEventListener('pointerdown', (e) => {
+          const row = handle.closest('[data-app-row]');
+          if (!row) return;
+          e.preventDefault();
+          const startIdx = Number(row.dataset.appRow);
+          let currentIdx = startIdx;
+          row.classList.add('app-row-dragging');
+          try { handle.setPointerCapture(e.pointerId); } catch (err) {}
+
+          const onMove = (ev) => {
+            const rows = Array.from(list.querySelectorAll('[data-app-row]'));
+            for (const r of rows) {
+              if (r === row) continue;
+              const rect = r.getBoundingClientRect();
+              const mid = rect.top + rect.height / 2;
+              const rIdx = Number(r.dataset.appRow);
+              if (ev.clientY < mid && currentIdx > rIdx) {
+                list.insertBefore(row, r);
+                const [item] = cmsData.apps.splice(currentIdx, 1);
+                cmsData.apps.splice(rIdx, 0, item);
+                currentIdx = rIdx;
+                Array.from(list.querySelectorAll('[data-app-row]')).forEach((el, i) => { el.dataset.appRow = String(i); });
+                break;
+              } else if (ev.clientY > mid && currentIdx < rIdx) {
+                list.insertBefore(row, r.nextSibling);
+                const [item] = cmsData.apps.splice(currentIdx, 1);
+                cmsData.apps.splice(rIdx, 0, item);
+                currentIdx = rIdx;
+                Array.from(list.querySelectorAll('[data-app-row]')).forEach((el, i) => { el.dataset.appRow = String(i); });
+                break;
+              }
+            }
+          };
+
+          const onUp = () => {
+            row.classList.remove('app-row-dragging');
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            if (currentIdx !== startIdx) {
+              cmsData.apps.forEach((a, i) => { a.number = String(i + 1).padStart(2, '0'); });
+              saveDraftLocally();
+              renderAppsList();
+              showToast('تم تحديث ترتيب التطبيقات');
+            }
+          };
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
+      });
+    }
+
     function renderAppsList() {
       const list = document.getElementById('admin-apps-list');
+      const searchToggle = document.getElementById('toggle-search-bar');
+      if (searchToggle) searchToggle.checked = cmsData.site.showSearchBar !== false;
+
       if (!cmsData.apps.length) {
         list.innerHTML = '<p class="text-xs text-slate-500 text-center py-6">لا توجد تطبيقات حالياً.</p>';
         return;
       }
 
+      const catMap = Object.fromEntries((cmsData.categories || DEFAULT_CATEGORIES).map(c => [c.id, c.label]));
+
       list.innerHTML = cmsData.apps.map((app, idx) => {
         const statusLabel = app.status === 'available' ? 'متاح للتحميل' : (app.status === 'guide' ? 'بطاقة دليل' : 'قريباً');
         const shotCount = (app.screenshots || []).length;
+        const catName = catMap[app.category] || app.category || '';
         return `
-          <div class="nova-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="space-y-1.5 flex-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${String(idx + 1).padStart(2, '0')}</span>
-                <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">${app.name}</h3>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${statusLabel}</span>
-                <span class="text-[11px] font-bold text-slate-400">${app.version}</span>
-                ${shotCount ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${shotCount} لقطة</span>` : ''}
+          <div data-app-row="${idx}" class="nova-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-transform ${app.hidden ? 'opacity-65' : ''}">
+            <div class="flex items-start gap-3 flex-1">
+              <div class="flex flex-col items-center gap-1 pt-0.5 shrink-0">
+                <button type="button" data-drag-handle title="اسحب لتغيير الترتيب" aria-label="سحب للترتيب" class="drag-handle p-1.5 rounded-xl bg-zinc-900/10 dark:bg-white/10 text-slate-600 dark:text-slate-300 hover:bg-zinc-900/20">
+                  <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" data-app-up="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="نقل للأعلى" class="p-1 rounded-lg text-slate-500 hover:bg-zinc-900/10 disabled:opacity-30">
+                    <i data-lucide="chevron-up" class="w-3.5 h-3.5"></i>
+                  </button>
+                  <button type="button" data-app-down="${idx}" ${idx === cmsData.apps.length - 1 ? 'disabled' : ''} aria-label="نقل للأسفل" class="p-1 rounded-lg text-slate-500 hover:bg-zinc-900/10 disabled:opacity-30">
+                    <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
+                  </button>
+                </div>
               </div>
-              <p class="text-xs text-slate-500 dark:text-slate-400">${app.description}</p>
-              ${app.downloadUrl ? `<p class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 break-all" dir="ltr">${app.downloadUrl}</p>` : ''}
+              <div class="space-y-1.5 flex-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${String(idx + 1).padStart(2, '0')}</span>
+                  <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">${escHtml(app.name)}</h3>
+                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">${statusLabel}</span>
+                  ${app.hidden ? '<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300">مسودة (مخفي)</span>' : ''}
+                  ${app.featuredBadge ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-zinc-900 text-white dark:bg-white dark:text-zinc-900">${escHtml(app.featuredBadge)}</span>` : ''}
+                  ${catName ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${escHtml(catName)}</span>` : ''}
+                  <span class="text-[11px] font-bold text-slate-400">${escHtml(app.version)}</span>
+                  ${shotCount ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-zinc-900/10 dark:bg-white/10">${shotCount} لقطة</span>` : ''}
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${escHtml(app.description)}</p>
+                ${app.downloadUrl ? `<p class="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 break-all" dir="ltr">${escHtml(app.downloadUrl)}</p>` : ''}
+              </div>
             </div>
 
             <div class="flex items-center gap-2 shrink-0">
@@ -1106,6 +1426,7 @@
         `;
       }).join('');
       if (window.lucide) window.lucide.createIcons();
+      bindAppDragReordering();
     }
 
     function openAppEditor(idx) {
@@ -1145,13 +1466,26 @@
             <div class="space-y-1">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">التصنيف</label>
               <select name="category" class="nova-input w-full px-3 py-2 rounded-xl text-sm">
-                <option value="islamic" ${app.category === 'islamic' ? 'selected' : ''}>تطبيقات إسلامية</option>
-                <option value="upcoming" ${app.category === 'upcoming' ? 'selected' : ''}>قريباً / أدوات</option>
+                ${(cmsData.categories || DEFAULT_CATEGORIES).map(c => `<option value="${escHtml(c.id)}" ${app.category === c.id ? 'selected' : ''}>${escHtml(c.label)}</option>`).join('')}
               </select>
             </div>
-            <div class="space-y-1 sm:col-span-2">
+            <div class="space-y-1">
               <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">Package ID</label>
-              <input type="text" name="packageId" value="${(app.packageId || '').replace(/"/g, '&quot;')}" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
+              <input type="text" name="packageId" value="${escHtml(app.packageId || '')}" dir="ltr" class="nova-input w-full px-3 py-2 rounded-xl text-sm font-mono" />
+            </div>
+            <div class="space-y-1">
+              <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">شارة مميزة (اختياري)</label>
+              <input type="text" name="featuredBadge" id="input-featured-badge" value="${escHtml(app.featuredBadge || '')}" placeholder="مثلاً: جديد، مميز، الأكثر تحميلاً" class="nova-input w-full px-3 py-2 rounded-xl text-sm" />
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                <button type="button" data-badge-preset="جديد" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-900/10 dark:bg-white/10">جديد</button>
+                <button type="button" data-badge-preset="مميز" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-900/10 dark:bg-white/10">مميز</button>
+                <button type="button" data-badge-preset="الأكثر تحميلاً" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-zinc-900/10 dark:bg-white/10">الأكثر تحميلاً</button>
+                <button type="button" data-badge-preset="" class="px-2 py-0.5 rounded-full text-[10px] font-bold text-rose-500">بدون</button>
+              </div>
+            </div>
+            <div class="sm:col-span-2 flex items-center gap-2 nova-subcard rounded-xl px-3 py-2.5">
+              <input type="checkbox" name="hidden" id="input-app-hidden" ${app.hidden ? 'checked' : ''} class="w-4 h-4 rounded accent-zinc-800 dark:accent-white" />
+              <label for="input-app-hidden" class="text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">إخفاء التطبيق مؤقتاً في المعرض (حفظ كمسودة)</label>
             </div>
           </div>
 
@@ -1265,6 +1599,11 @@
         if (url) { draftScreenshots.push(url); renderModalShots(); }
       });
 
+      document.querySelectorAll('[data-badge-preset]').forEach(b => {
+        b.addEventListener('click', () => {
+          document.getElementById('input-featured-badge').value = b.dataset.badgePreset;
+        });
+      });
       document.getElementById('cancel-app-modal').addEventListener('click', closeModal);
       document.getElementById('app-editor-form').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1284,6 +1623,8 @@
           screenshots: draftScreenshots,
           description: (fd.get('description') || '').trim(),
           features: (fd.get('features') || '').split(',').map(x => x.trim()).filter(Boolean),
+          featuredBadge: (fd.get('featuredBadge') || '').trim(),
+          hidden: Boolean(document.getElementById('input-app-hidden')?.checked),
           changelog: (fd.get('changelog') || '').split('\n').map(x => x.trim()).filter(Boolean)
         };
         if (isNew) cmsData.apps.push(updated); else cmsData.apps[idx] = updated;
@@ -1300,7 +1641,7 @@
       openModal(`
         <div class="space-y-4">
           <h3 class="text-base font-extrabold">تأكيد حذف التطبيق</h3>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">هل أنت متأكد من حذف <strong>${app.name}</strong>؟</p>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">هل أنت متأكد من حذف <strong>${escHtml(app.name)}</strong>؟</p>
           <div class="flex justify-end gap-2">
             <button type="button" id="cancel-del" class="btn-nova-ghost px-4 py-2 rounded-full text-xs font-bold">إلغاء</button>
             <button type="button" id="confirm-del" class="px-5 py-2 rounded-full text-xs font-bold bg-rose-500 text-white">نعم، احذف</button>
@@ -1322,7 +1663,7 @@
           <div class="flex items-start justify-between gap-3">
             <div class="flex-1 space-y-2">
               <input type="text" data-faq-q="${idx}" value="${(item.q || '').replace(/"/g, '&quot;')}" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm font-bold" />
-              <textarea data-faq-a="${idx}" rows="2" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">${item.a || ''}</textarea>
+              <textarea data-faq-a="${idx}" rows="2" class="nova-input w-full px-3 py-2 rounded-xl text-xs sm:text-sm">${escHtml(item.a || '')}</textarea>
             </div>
             <button type="button" data-faq-del="${idx}" class="btn-nova-ghost p-2 rounded-xl text-rose-500 shrink-0" aria-label="حذف">
               <i data-lucide="trash-2" class="w-4 h-4"></i>
@@ -1355,26 +1696,40 @@
 
     function saveGhConfig() {
       try {
+        const sessionOnly = Boolean(document.getElementById('gh-session-only')?.checked);
+        const token = document.getElementById('gh-token').value.trim();
         localStorage.setItem('hamzadev_gh_cfg', JSON.stringify({
           owner: document.getElementById('gh-owner').value.trim(),
           repo: document.getElementById('gh-repo').value.trim(),
           branch: document.getElementById('gh-branch').value.trim() || 'main',
           path: document.getElementById('gh-path').value.trim() || 'data.json',
-          token: document.getElementById('gh-token').value.trim()
+          sessionOnly,
+          token: sessionOnly ? '' : token
         }));
+        if (sessionOnly && token) {
+          sessionStorage.setItem('hamzadev_gh_session_token', token);
+        } else {
+          sessionStorage.removeItem('hamzadev_gh_session_token');
+        }
       } catch (e) {}
     }
 
     function loadGhConfig() {
       try {
         const raw = localStorage.getItem('hamzadev_gh_cfg');
-        if (!raw) return;
+        const sessToken = sessionStorage.getItem('hamzadev_gh_session_token') || '';
+        if (!raw) {
+          if (sessToken) document.getElementById('gh-token').value = sessToken;
+          return;
+        }
         const cfg = JSON.parse(raw);
         if (cfg.owner) document.getElementById('gh-owner').value = cfg.owner;
         if (cfg.repo) document.getElementById('gh-repo').value = cfg.repo;
         if (cfg.branch) document.getElementById('gh-branch').value = cfg.branch;
         if (cfg.path) document.getElementById('gh-path').value = cfg.path;
-        if (cfg.token) document.getElementById('gh-token').value = cfg.token;
+        const sessBox = document.getElementById('gh-session-only');
+        if (sessBox) sessBox.checked = Boolean(cfg.sessionOnly);
+        document.getElementById('gh-token').value = cfg.sessionOnly ? sessToken : (cfg.token || sessToken);
       } catch (e) {}
     }
 
@@ -1397,7 +1752,7 @@
         const decoded = JSON.parse(base64ToUtf8(json.content));
         if (decoded && decoded.site && Array.isArray(decoded.apps)) {
           cmsData = mergeWithDefaults(decoded);
-          saveDraftLocally(); populateGeneralFields(); renderSectionsEditor(); renderAppsList(); renderFaqList();
+          saveDraftLocally(); populateGeneralFields(); renderSectionsEditor(); renderCategoriesEditor(); renderAppsList(); renderFaqList();
           setGhStatus('تم جلب البيانات بنجاح من مستودع GitHub!', false);
         }
       } catch (err) {
@@ -1434,7 +1789,7 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      loadDraftLocally(); loadGhConfig(); populateGeneralFields(); renderSectionsEditor(); renderAppsList(); renderFaqList();
+      loadDraftLocally(); loadGhConfig(); populateGeneralFields(); renderSectionsEditor(); renderCategoriesEditor(); renderAppsList(); renderFaqList();
       try { if (localStorage.getItem('hamzadev_nova_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
       if (window.lucide) window.lucide.createIcons();
 
@@ -1482,6 +1837,76 @@
       document.getElementById('admin-apps-list').addEventListener('click', (e) => {
         const editBtn = e.target.closest('[data-app-edit]'); if (editBtn) openAppEditor(Number(editBtn.dataset.appEdit));
         const delBtn = e.target.closest('[data-app-delete]'); if (delBtn) confirmDeleteApp(Number(delBtn.dataset.appDelete));
+        const upBtn = e.target.closest('[data-app-up]'); if (upBtn) { const i = Number(upBtn.dataset.appUp); moveAppPosition(i, i - 1); }
+        const dnBtn = e.target.closest('[data-app-down]'); if (dnBtn) { const i = Number(dnBtn.dataset.appDown); moveAppPosition(i, i + 1); }
+      });
+
+      document.getElementById('toggle-search-bar').addEventListener('change', (e) => {
+        cmsData.site.showSearchBar = Boolean(e.target.checked);
+        saveDraftLocally();
+        showToast(e.target.checked ? 'تم تفعيل شريط البحث في المعرض' : 'تم إخفاء شريط البحث من المعرض');
+      });
+
+      document.getElementById('add-category-btn').addEventListener('click', () => {
+        cmsData.categories.push({ id: 'cat-' + Date.now(), label: 'تصنيف جديد' });
+        saveDraftLocally();
+        renderCategoriesEditor();
+        showToast('تمت إضافة تصنيف جديد — عدّل اسمه مباشرة');
+      });
+
+      document.getElementById('admin-categories-list').addEventListener('input', (e) => {
+        if (e.target.dataset.catLabel !== undefined) {
+          cmsData.categories[Number(e.target.dataset.catLabel)].label = e.target.value;
+          saveDraftLocally();
+        }
+      });
+
+      document.getElementById('admin-categories-list').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-cat-del]');
+        if (!delBtn || cmsData.categories.length <= 1) return;
+        const idx = Number(delBtn.dataset.catDel);
+        cmsData.categories.splice(idx, 1);
+        saveDraftLocally();
+        renderCategoriesEditor();
+        renderAppsList();
+        showToast('تم حذف التصنيف');
+      });
+
+      document.getElementById('toggle-token-vis').addEventListener('click', () => {
+        const inp = document.getElementById('gh-token');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('gh-session-only').addEventListener('change', () => {
+        saveGhConfig();
+        showToast('تم تحديث إعداد أمان التوكن');
+      });
+
+      document.getElementById('gh-clear-token-btn').addEventListener('click', () => {
+        document.getElementById('gh-token').value = '';
+        try {
+          sessionStorage.removeItem('hamzadev_gh_session_token');
+          const raw = localStorage.getItem('hamzadev_gh_cfg');
+          if (raw) {
+            const cfg = JSON.parse(raw);
+            cfg.token = '';
+            localStorage.setItem('hamzadev_gh_cfg', JSON.stringify(cfg));
+          }
+        } catch (e) {}
+        showToast('تم مسح التوكن من المتصفح فوراً');
+      });
+
+      document.getElementById('gh-backup-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(cmsData, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `data-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('تم تحميل النسخة الاحتياطية لـ data.json');
       });
 
       document.getElementById('upload-hero-image').addEventListener('change', async (e) => {
