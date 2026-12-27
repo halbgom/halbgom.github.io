@@ -145,7 +145,7 @@
       "number": "02",
       "name": "Silver APK Extractor",
       "tagline": "",
-      "category": "upcoming",
+      "category": "tools",
       "status": "available",
       "version": "v1.0.0",
       "minAndroid": "أندرويد",
@@ -162,7 +162,7 @@
       "changelog": [
         "دعم كامل لحزم Split APKs (.apks): حزم base.apk وجميع ملفات split_*.apk ببث مخزّن مؤقتاً (ZipOutputStream) مع شارة زجاجية واضحة (APK مقابل APKS / Split) على كل بطاقة.",
         "•",
-        "مستخرج الأيقونات عالي الدقة (PNG 512×512): خيار «استخراج الأيقونة (PNG)» داخل نافذة فاحص التطبيق يحفظ الأيقونة بدقة 512×512 في Pictures/SilverAPKExtractor مع إشعار تأكيد فوري.",
+        "مستخرج الأيقونات عالي الدقة",
         "•",
         "تبويب «المستخرجات» (Extracted History): شريط تبويب زجاجي عائم للتبديل بين التطبيقات و المستخرجات، يعرض جميع ملفات .apk و .apks المستخرجة مع خيارات مشاركة و معلومات الملف و حذف (مع نافذة تأكيد).",
         "•",
