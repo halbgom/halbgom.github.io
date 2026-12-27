@@ -152,7 +152,7 @@
       "packageId": "com.hamzadev.silverapkext",
       "buildType": "نسخة رسمية موقّعة",
       "icon": "./images/app-1798394991511-icon-1798403109847.jpg",
-      "banner": "",
+      "banner": "./images/app-1798394991511-banner-1798403874663.jpg",
       "downloadUrl": "https://github.com/halbgom/Silver-Apk-Extractor/releases/download/SilverAPKExtractor-v1.0.0/Silver_APK_Extractor_v1.0.0.1.apk",
       "isPlaceholderUrl": false,
       "description": "تطبيق خفيف، سريع، وعالي الأناقة يتيح للمستخدم استخراج نسخة احتياطية (APK) من أي تطبيق مثبّت على هاتفه بلمسة واحدة، لحفظها على الجهاز أو مشاركتها مباشرة مع أجهزة أخرى",
